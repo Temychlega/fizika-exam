@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Физика — Подготовка к экзамену</title>
+<style>
+  :root {
+    --bg:#0f1117; --surface:#1a1d2e; --surface2:#242740; --accent:#6c63ff; --accent2:#ff6584;
+    --text:#e8eaf6; --text-muted:#9095b0; --border:#2e3251;
+    --theory-color:#43e97b; --practice-color:#ff9a44; --card-shadow:0 4px 24px rgba(0,0,0,0.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+  header { background:linear-gradient(135deg,#1a1d2e,#2d1b69); border-bottom:1px solid var(--border); padding:0 2rem; position:sticky; top:0; z-index:100; box-shadow:0 2px 20px rgba(0,0,0,0.5); }
+  .header-inner { max-width:1400px; margin:0 auto; display:flex; align-items:center; gap:1.5rem; height:64px; }
+  .logo { font-size:1.4rem; font-weight:700; background:linear-gradient(90deg,#6c63ff,#ff6584); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; white-space:nowrap; cursor:pointer; }
+  .nav-tabs { display:flex; gap:0.25rem; flex:1; overflow-x:auto; }
+  .nav-tab { padding:0.4rem 1rem; border-radius:8px; cursor:pointer; font-size:0.85rem; white-space:nowrap; color:var(--text-muted); border:none; background:transparent; transition:all 0.2s; }
+  .nav-tab:hover { background:var(--surface2); color:var(--text); }
+  .nav-tab.active { background:var(--accent); color:#fff; }
+  main { flex:1; max-width:1400px; margin:0 auto; width:100%; padding:2rem; }
+  .section { display:none; }
+  .section.active { display:block; }
+
+  .hero { text-align:center; padding:2.5rem 1rem 1.5rem; }
+  .hero h1 { font-size:2.8rem; font-weight:800; background:linear-gradient(135deg,#6c63ff,#ff6584,#43e97b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:1rem; }
+  .hero p { color:var(--text-muted); font-size:1.1rem; max-width:640px; margin:0 auto 1.5rem; }
+
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+  .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.5rem 1rem; text-align:center; }
+  .stat-card .num { font-size:2.2rem; font-weight:800; color:var(--accent); }
+  .stat-card .label { font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem; }
+
+  .progress-wrap { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.25rem 1.5rem; margin-bottom:1.5rem; }
+  .progress-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem; flex-wrap:wrap; gap:0.5rem; }
+  .progress-top b { font-size:1rem; }
+  .progress-bar-bg { background:var(--surface2); border-radius:20px; height:10px; overflow:hidden; }
+  .progress-bar-fill { background:linear-gradient(90deg,#6c63ff,#43e97b); height:100%; border-radius:20px; transition:width 0.4s; width:0; }
+  .reset-btn { font-size:0.75rem; color:var(--text-muted); background:transparent; border:1px solid var(--border); border-radius:8px; padding:0.3rem 0.7rem; cursor:pointer; }
+  .reset-btn:hover { color:var(--accent2); border-color:var(--accent2); }
+
+  .topics-overview { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
+  .topic-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.25rem 1.5rem; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; gap:1rem; }
+  .topic-card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:var(--card-shadow); }
+  .topic-icon { font-size:2rem; flex-shrink:0; }
+  .topic-info { flex:1; }
+  .topic-info h3 { font-size:1rem; margin-bottom:0.35rem; }
+  .topic-info .badges { display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center; }
+  .badge { font-size:0.7rem; padding:0.2rem 0.5rem; border-radius:20px; font-weight:600; }
+  .badge-theory { background:rgba(67,233,123,0.15); color:var(--theory-color); }
+  .badge-practice { background:rgba(255,154,68,0.15); color:var(--practice-color); }
+  .badge-done { background:rgba(108,99,255,0.15); color:#b0abff; }
+  .mini-bar { width:100%; height:5px; background:var(--surface2); border-radius:10px; margin-top:0.6rem; overflow:hidden; }
+  .mini-bar span { display:block; height:100%; background:linear-gradient(90deg,#6c63ff,#43e97b); border-radius:10px; }
+
+  .section-title { font-size:1.4rem; font-weight:700; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.75rem; }
+  .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start; }
+  @media (max-width:900px){ .two-col { grid-template-columns:1fr; } }
+  .col-header { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; font-size:1rem; font-weight:700; }
+  .dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+  .dot-theory { background:var(--theory-color); }
+  .dot-practice { background:var(--practice-color); }
+
+  .item-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; margin-bottom:0.75rem; transition:all 0.2s; overflow:hidden; }
+  .item-card.done { opacity:0.62; }
+  .item-card.done .item-title { text-decoration:line-through; text-decoration-color:var(--text-muted); }
+  .item-head { padding:1rem 1.25rem; cursor:pointer; display:flex; align-items:flex-start; gap:0.75rem; }
+  .item-card.theory:hover { border-color:var(--theory-color); }
+  .item-card.practice:hover { border-color:var(--practice-color); }
+  .chk { flex-shrink:0; width:22px; height:22px; border-radius:6px; border:2px solid var(--border); background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; margin-top:1px; transition:all 0.15s; font-size:13px; color:#fff; }
+  .chk:hover { border-color:var(--accent); }
+  .item-card.done .chk { background:var(--accent); border-color:var(--accent); }
+  .item-chevron { flex-shrink:0; transition:transform 0.25s; color:var(--text-muted); margin-top:3px; font-size:0.75rem; }
+  .item-card.open .item-chevron { transform:rotate(90deg); }
+  .item-main { flex:1; min-width:0; }
+  .item-title { font-size:0.95rem; font-weight:600; margin-bottom:0.4rem; line-height:1.4; }
+  .item-desc { font-size:0.82rem; color:var(--text-muted); line-height:1.5; margin-bottom:0.5rem; }
+  .page-tags { display:flex; gap:0.4rem; flex-wrap:wrap; }
+  .page-tag { display:inline-flex; align-items:center; gap:0.3rem; font-size:0.75rem; padding:0.2rem 0.6rem; border-radius:20px; font-weight:600; }
+  .page-tag.theory-tag { background:rgba(67,233,123,0.12); color:var(--theory-color); border:1px solid rgba(67,233,123,0.25); }
+  .page-tag.practice-tag { background:rgba(255,154,68,0.12); color:var(--practice-color); border:1px solid rgba(255,154,68,0.25); }
+
+  .item-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+  .item-card.open .item-body { max-height:3000px; border-top:1px solid var(--border); }
+  .item-body-inner { padding:1.25rem 1.5rem; }
+  .given-box { background:var(--surface2); border-left:3px solid var(--practice-color); border-radius:0 8px 8px 0; padding:0.85rem 1.1rem; margin-bottom:1rem; font-size:0.9rem; line-height:1.7; }
+  .given-box b { color:var(--practice-color); }
+  .diagram { display:flex; justify-content:center; background:#0b0d14; border:1px solid var(--border); border-radius:10px; padding:0.75rem; margin-bottom:1rem; }
+  .diagram svg { width:100%; max-width:320px; height:auto; }
+  .solve-label { font-size:0.8rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.5rem; }
+  .item-body-inner p { color:var(--text); font-size:0.9rem; line-height:1.7; margin-bottom:0.7rem; }
+  .item-body-inner ol, .item-body-inner ul { margin:0.3rem 0 0.8rem 1.25rem; font-size:0.9rem; line-height:1.7; color:var(--text-muted); }
+  .item-body-inner li { margin-bottom:0.35rem; }
+  .item-body-inner li b, .item-body-inner p b { color:var(--text); }
+  .answer-box { background:rgba(67,233,123,0.08); border:1px solid rgba(67,233,123,0.3); border-radius:10px; padding:0.7rem 1rem; margin-top:0.8rem; font-size:0.9rem; color:#9ff5c0; }
+  .answer-box b { color:var(--theory-color); }
+  .kf { display:flex; align-items:center; gap:0.75rem; background:var(--surface2); border-radius:8px; padding:0.6rem 1rem; margin:0.4rem 0; font-size:0.88rem; flex-wrap:wrap; }
+  .kf span { color:var(--text-muted); min-width:170px; font-size:0.8rem; }
+  .kf code { font-family:'Courier New',monospace; color:#c5beff; font-size:0.98rem; background:none; }
+
+  .filter-bar { display:flex; gap:0.75rem; margin-bottom:1.5rem; flex-wrap:wrap; align-items:center; }
+  .filter-btn { padding:0.4rem 1rem; border-radius:20px; border:1px solid var(--border); background:transparent; color:var(--text-muted); cursor:pointer; font-size:0.85rem; transition:all 0.2s; }
+  .filter-btn.active-all { border-color:var(--accent); color:var(--accent); }
+  .filter-btn.active-theory { border-color:var(--theory-color); color:var(--theory-color); }
+  .filter-btn.active-practice { border-color:var(--practice-color); color:var(--practice-color); }
+  .filter-btn.active-todo { border-color:var(--accent2); color:var(--accent2); }
+  .filter-btn:hover { border-color:var(--text); color:var(--text); }
+  .search-input { flex:1; min-width:200px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.5rem 1rem; color:var(--text); font-size:0.9rem; outline:none; }
+  .search-input:focus { border-color:var(--accent); }
+  .search-input::placeholder { color:var(--text-muted); }
+
+  .tip-box { background:rgba(108,99,255,0.1); border:1px solid rgba(108,99,255,0.3); border-radius:12px; padding:1rem 1.25rem; margin-bottom:1.5rem; font-size:0.88rem; color:#b0abff; line-height:1.6; }
+  .tip-box strong { color:#8b84ff; }
+
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showSection('home')">⚛ Физика</div>
+    <nav class="nav-tabs" id="navTabs"></nav>
+  </div>
+</header>
+
+<main>
+  <div id="home" class="section active"></div>
+  <div id="tasks" class="section"></div>
+  <div id="t1" class="section"></div>
+  <div id="t2" class="section"></div>
+  <div id="t3" class="section"></div>
+  <div id="t4" class="section"></div>
+  <div id="t5" class="section"></div>
+  <div id="t6" class="section"></div>
+  <div id="t7" class="section"></div>
+  <div id="t8" class="section"></div>
+</main>
+
+<script src="data.js"></script>
+<script>
+// ── done-state (localStorage) ──
+const STORE_KEY = 'fizika_done_v1';
+let DONE = {};
+try { DONE = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ DONE = {}; }
+function itemKey(item){ return item.title; }
+function isDone(item){ return !!DONE[itemKey(item)]; }
+function saveDone(){ localStorage.setItem(STORE_KEY, JSON.stringify(DONE)); }
+function toggleDone(idx, ev){
+  ev.stopPropagation();
+  const item = ITEMS[idx];
+  const k = itemKey(item);
+  if (DONE[k]) delete DONE[k]; else DONE[k] = true;
+  saveDone();
+  rerenderAll();
+}
+
+// ── helpers ──
+function pageTags(item){ return item.pages.map(p=>`<span class="page-tag ${item.type}-tag">📄 стр. ${p}</span>`).join(''); }
+function itemCard(item, idx){
+  const done = isDone(item);
+  let body = '';
+  if (item.given) body += `<div class="given-box">${item.given}</div>`;
+  if (item.diagram) body += `<div class="diagram">${item.diagram}</div>`;
+  if (item.type === 'practice') body += `<div class="solve-label">Ход решения</div>`;
+  body += item.full;
+  if (item.answer) body += `<div class="answer-box"><b>Ответ:</b> ${item.answer}</div>`;
+  return `
+    <div class="item-card ${item.type} ${done?'done':''}" id="card-${idx}">
+      <div class="item-head" onclick="toggleCard(${idx})">
+        <div class="chk" title="Отметить как выполненное" onclick="toggleDone(${idx},event)">${done?'✓':''}</div>
+        <span class="item-chevron">▶</span>
+        <div class="item-main">
+          <div class="item-title">${item.title}</div>
+          <div class="item-desc">${item.short}</div>
+          <div class="page-tags">${pageTags(item)}</div>
+        </div>
+      </div>
+      <div class="item-body"><div class="item-body-inner">${body}</div></div>
+    </div>`;
+}
+function toggleCard(idx){ document.querySelectorAll('#card-'+idx).forEach(c=>c.classList.toggle('open')); }
+
+// ── nav ──
+function buildNav(){
+  let h = `<button class="nav-tab active" data-sec="home" onclick="showSection('home')">🏠 Главная</button>`;
+  h += `<button class="nav-tab" data-sec="tasks" onclick="showSection('tasks')">📋 Все задачи</button>`;
+  TOPICS.forEach(t=> h += `<button class="nav-tab" data-sec="${t.id}" onclick="showSection('${t.id}')">${t.icon} ${t.name}</button>`);
+  document.getElementById('navTabs').innerHTML = h;
+}
+
+// ── home ──
+function buildHome(){
+  const nP = ITEMS.filter(i=>i.type==='practice').length;
+  const nT = ITEMS.filter(i=>i.type==='theory').length;
+  const doneCount = ITEMS.filter(isDone).length;
+  const pct = Math.round(doneCount/ITEMS.length*100);
+  const cards = TOPICS.map(t=>{
+    const its = ITEMS.filter(i=>i.topic===t.id);
+    const th = its.filter(i=>i.type==='theory').length;
+    const pr = its.filter(i=>i.type==='practice').length;
+    const dn = its.filter(isDone).length;
+    const p = its.length? Math.round(dn/its.length*100):0;
+    return `<div class="topic-card" onclick="showSection('${t.id}')">
+      <div class="topic-icon">${t.icon}</div>
+      <div class="topic-info">
+        <h3>${t.name}</h3>
+        <div class="badges">
+          <span class="badge badge-theory">${th} теории</span>
+          <span class="badge badge-practice">${pr} задач</span>
+          <span class="badge badge-done">${dn}/${its.length} ✓</span>
+        </div>
+        <div class="mini-bar"><span style="width:${p}%"></span></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('home').innerHTML = `
+    <div class="hero">
+      <h1>Подготовка к экзамену</h1>
+      <p>Все 30 экзаменационных билетов разобраны: полное условие задачи, схема, пошаговое решение и ответ. Отмечай выполненное — прогресс сохраняется.</p>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <b>Общий прогресс: ${doneCount} из ${ITEMS.length} (${pct}%)</b>
+        <button class="reset-btn" onclick="resetProgress()">Сбросить прогресс</button>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="num">30</div><div class="label">Билетов с задачами</div></div>
+      <div class="stat-card"><div class="num">${nP}</div><div class="label">Практических задач</div></div>
+      <div class="stat-card"><div class="num">${nT}</div><div class="label">Теоретических вопросов</div></div>
+      <div class="stat-card"><div class="num">8</div><div class="label">Разделов физики</div></div>
+    </div>
+    <div class="tip-box">
+      <strong>💡 Как пользоваться:</strong> кликни на карточку — раскроется условие (📦 Дано/Найти), схема и решение.
+      Квадратик слева отмечает задание выполненным (✓), прогресс копится автоматически.
+      Метки 📄 стр. — где смотреть оригинал в PDF.
+    </div>
+    <div class="section-title">Разделы курса</div>
+    <div class="topics-overview">${cards}</div>`;
+}
+
+// ── topic sections ──
+function buildTopics(){
+  TOPICS.forEach(t=>{
+    const theory = ITEMS.map((it,i)=>({it,i})).filter(x=>x.it.topic===t.id && x.it.type==='theory');
+    const practice = ITEMS.map((it,i)=>({it,i})).filter(x=>x.it.topic===t.id && x.it.type==='practice');
+    const th = theory.length? theory.map(x=>itemCard(x.it,x.i)).join('') : '<p style="color:var(--text-muted);font-size:0.9rem">—</p>';
+    const pr = practice.length? practice.map(x=>itemCard(x.it,x.i)).join('') : '<p style="color:var(--text-muted);font-size:0.9rem">—</p>';
+    document.getElementById(t.id).innerHTML = `
+      <div class="section-title">${t.icon} ${t.name}</div>
+      <div class="two-col">
+        <div><div class="col-header"><div class="dot dot-theory"></div> Теория (${theory.length})</div>${th}</div>
+        <div><div class="col-header"><div class="dot dot-practice"></div> Задачи (${practice.length})</div>${pr}</div>
+      </div>`;
+  });
+}
+
+// ── all tasks ──
+let curFilter='all', curSearch='';
+function buildTasksShell(){
+  document.getElementById('tasks').innerHTML = `
+    <div class="section-title">📋 Все задачи и вопросы</div>
+    <div class="filter-bar">
+      <button class="filter-btn active-all" data-f="all" onclick="setFilter('all')">Все</button>
+      <button class="filter-btn" data-f="theory" onclick="setFilter('theory')">📗 Теория</button>
+      <button class="filter-btn" data-f="practice" onclick="setFilter('practice')">🟠 Задачи</button>
+      <button class="filter-btn" data-f="todo" onclick="setFilter('todo')">⬜ Невыполненные</button>
+      <input type="text" class="search-input" placeholder="Поиск по названию..." oninput="setSearch(this.value)">
+    </div>
+    <div id="all-tasks-list"></div>`;
+  renderTasks();
+}
+function setFilter(f){
+  curFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active-all','active-theory','active-practice','active-todo'));
+  document.querySelector(`.filter-btn[data-f="${f}"]`).classList.add('active-'+f);
+  renderTasks();
+}
+function setSearch(q){ curSearch=q.toLowerCase(); renderTasks(); }
+function renderTasks(){
+  const tn = id=>(TOPICS.find(t=>t.id===id)||{}).name||'';
+  let list = ITEMS.map((it,i)=>({it,i}));
+  if (curFilter==='theory'||curFilter==='practice') list=list.filter(x=>x.it.type===curFilter);
+  if (curFilter==='todo') list=list.filter(x=>!isDone(x.it));
+  if (curSearch) list=list.filter(x=>(x.it.title+' '+x.it.short+' '+tn(x.it.topic)).toLowerCase().includes(curSearch));
+  const el = document.getElementById('all-tasks-list');
+  if(!el) return;
+  el.innerHTML = list.map(x=>{
+    const c = itemCard(x.it,x.i);
+    return c.replace('<div class="item-desc">', `<div class="item-desc" style="color:#7d82a0;font-size:0.74rem;margin-bottom:0.3rem">${tn(x.it.topic)} · ${x.it.type==='theory'?'📗 теория':'🟠 задача'}</div><div class="item-desc">`);
+  }).join('') || '<p style="color:var(--text-muted)">Ничего не найдено.</p>';
+}
+
+// ── progress reset ──
+function resetProgress(){
+  if(confirm('Сбросить все отметки о выполнении?')){ DONE={}; saveDone(); rerenderAll(); }
+}
+
+// ── nav switching ──
+function currentSection(){ const a=document.querySelector('.section.active'); return a?a.id:'home'; }
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active', t.dataset.sec===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── rerender (preserve open cards + active section) ──
+function rerenderAll(){
+  const openIdx = [...document.querySelectorAll('.item-card.open')].map(c=>c.id);
+  const active = currentSection();
+  buildHome(); buildTopics(); renderTasks();
+  openIdx.forEach(id=>document.querySelectorAll('#'+id).forEach(c=>c.classList.add('open')));
+  showSection(active);
+}
+
+// ── init ──
+buildNav(); buildHome(); buildTopics(); buildTasksShell();
+</script>
+</body>
+</html>

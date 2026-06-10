@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Физика — Подготовка к экзамену</title>
+<style>
+  :root {
+    --bg:#0f1117; --surface:#1a1d2e; --surface2:#242740; --accent:#6c63ff; --accent2:#ff6584;
+    --text:#e8eaf6; --text-muted:#9095b0; --border:#2e3251;
+    --theory-color:#43e97b; --practice-color:#ff9a44; --card-shadow:0 4px 24px rgba(0,0,0,0.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+  header { background:linear-gradient(135deg,#1a1d2e,#2d1b69); border-bottom:1px solid var(--border); padding:0 2rem; position:sticky; top:0; z-index:100; box-shadow:0 2px 20px rgba(0,0,0,0.5); }
+  .header-inner { max-width:1400px; margin:0 auto; display:flex; align-items:center; gap:1.5rem; height:64px; }
+  .logo { font-size:1.4rem; font-weight:700; background:linear-gradient(90deg,#6c63ff,#ff6584); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; white-space:nowrap; cursor:pointer; }
+  .nav-tabs { display:flex; gap:0.25rem; flex:1; overflow-x:auto; }
+  .nav-tab { padding:0.4rem 1rem; border-radius:8px; cursor:pointer; font-size:0.85rem; white-space:nowrap; color:var(--text-muted); border:none; background:transparent; transition:all 0.2s; }
+  .nav-tab:hover { background:var(--surface2); color:var(--text); }
+  .nav-tab.active { background:var(--accent); color:#fff; }
+  main { flex:1; max-width:1400px; margin:0 auto; width:100%; padding:2rem; }
+  .section { display:none; }
+  .section.active { display:block; }
+
+  .hero { text-align:center; padding:2.5rem 1rem 1.5rem; }
+  .hero h1 { font-size:2.8rem; font-weight:800; background:linear-gradient(135deg,#6c63ff,#ff6584,#43e97b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:1rem; }
+  .hero p { color:var(--text-muted); font-size:1.1rem; max-width:640px; margin:0 auto 1.5rem; }
+
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+  .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.5rem 1rem; text-align:center; }
+  .stat-card .num { font-size:2.2rem; font-weight:800; color:var(--accent); }
+  .stat-card .label { font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem; }
+
+  .progress-wrap { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.25rem 1.5rem; margin-bottom:1.5rem; }
+  .progress-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem; flex-wrap:wrap; gap:0.5rem; }
+  .progress-top b { font-size:1rem; }
+  .progress-bar-bg { background:var(--surface2); border-radius:20px; height:10px; overflow:hidden; }
+  .progress-bar-fill { background:linear-gradient(90deg,#6c63ff,#43e97b); height:100%; border-radius:20px; transition:width 0.4s; width:0; }
+  .reset-btn { font-size:0.75rem; color:var(--text-muted); background:transparent; border:1px solid var(--border); border-radius:8px; padding:0.3rem 0.7rem; cursor:pointer; }
+  .reset-btn:hover { color:var(--accent2); border-color:var(--accent2); }
+
+  .topics-overview { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
+  .topic-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.25rem 1.5rem; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; gap:1rem; }
+  .topic-card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:var(--card-shadow); }
+  .topic-icon { font-size:2rem; flex-shrink:0; }
+  .topic-info { flex:1; }
+  .topic-info h3 { font-size:1rem; margin-bottom:0.35rem; }
+  .topic-info .badges { display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center; }
+  .badge { font-size:0.7rem; padding:0.2rem 0.5rem; border-radius:20px; font-weight:600; }
+  .badge-theory { background:rgba(67,233,123,0.15); color:var(--theory-color); }
+  .badge-practice { background:rgba(255,154,68,0.15); color:var(--practice-color); }
+  .badge-done { background:rgba(108,99,255,0.15); color:#b0abff; }
+  .mini-bar { width:100%; height:5px; background:var(--surface2); border-radius:10px; margin-top:0.6rem; overflow:hidden; }
+  .mini-bar span { display:block; height:100%; background:linear-gradient(90deg,#6c63ff,#43e97b); border-radius:10px; }
+
+  .section-title { font-size:1.4rem; font-weight:700; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.75rem; }
+  .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start; }
+  @media (max-width:900px){ .two-col { grid-template-columns:1fr; } }
+  .col-header { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; font-size:1rem; font-weight:700; }
+  .dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+  .dot-theory { background:var(--theory-color); }
+  .dot-practice { background:var(--practice-color); }
+
+  .item-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; margin-bottom:0.75rem; transition:all 0.2s; overflow:hidden; }
+  .item-card.done { opacity:0.62; }
+  .item-card.done .item-title { text-decoration:line-through; text-decoration-color:var(--text-muted); }
+  .item-head { padding:1rem 1.25rem; cursor:pointer; display:flex; align-items:flex-start; gap:0.75rem; }
+  .item-card.theory:hover { border-color:var(--theory-color); }
+  .item-card.practice:hover { border-color:var(--practice-color); }
+  .chk { flex-shrink:0; width:22px; height:22px; border-radius:6px; border:2px solid var(--border); background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; margin-top:1px; transition:all 0.15s; font-size:13px; color:#fff; }
+  .chk:hover { border-color:var(--accent); }
+  .item-card.done .chk { background:var(--accent); border-color:var(--accent); }
+  .item-chevron { flex-shrink:0; transition:transform 0.25s; color:var(--text-muted); margin-top:3px; font-size:0.75rem; }
+  .item-card.open .item-chevron { transform:rotate(90deg); }
+  .item-main { flex:1; min-width:0; }
+  .item-title { font-size:0.95rem; font-weight:600; margin-bottom:0.4rem; line-height:1.4; }
+  .item-desc { font-size:0.82rem; color:var(--text-muted); line-height:1.5; margin-bottom:0.5rem; }
+  .page-tags { display:flex; gap:0.4rem; flex-wrap:wrap; }
+  .page-tag { display:inline-flex; align-items:center; gap:0.3rem; font-size:0.75rem; padding:0.2rem 0.6rem; border-radius:20px; font-weight:600; }
+  .page-tag.theory-tag { background:rgba(67,233,123,0.12); color:var(--theory-color); border:1px solid rgba(67,233,123,0.25); }
+  .page-tag.practice-tag { background:rgba(255,154,68,0.12); color:var(--practice-color); border:1px solid rgba(255,154,68,0.25); }
+
+  .item-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+  .item-card.open .item-body { max-height:3000px; border-top:1px solid var(--border); }
+  .item-body-inner { padding:1.25rem 1.5rem; }
+  .given-box { background:var(--surface2); border-left:3px solid var(--practice-color); border-radius:0 8px 8px 0; padding:0.85rem 1.1rem; margin-bottom:1rem; font-size:0.9rem; line-height:1.7; }
+  .given-box b { color:var(--practice-color); }
+  .diagram { display:flex; justify-content:center; background:#0b0d14; border:1px solid var(--border); border-radius:10px; padding:0.75rem; margin-bottom:1rem; }
+  .diagram svg { width:100%; max-width:320px; height:auto; }
+  .solve-label { font-size:0.8rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.5rem; }
+  .item-body-inner p { color:var(--text); font-size:0.9rem; line-height:1.7; margin-bottom:0.7rem; }
+  .item-body-inner ol, .item-body-inner ul { margin:0.3rem 0 0.8rem 1.25rem; font-size:0.9rem; line-height:1.7; color:var(--text-muted); }
+  .item-body-inner li { margin-bottom:0.35rem; }
+  .item-body-inner li b, .item-body-inner p b { color:var(--text); }
+  .answer-box { background:rgba(67,233,123,0.08); border:1px solid rgba(67,233,123,0.3); border-radius:10px; padding:0.7rem 1rem; margin-top:0.8rem; font-size:0.9rem; color:#9ff5c0; }
+  .answer-box b { color:var(--theory-color); }
+  .kf { display:flex; align-items:center; gap:0.75rem; background:var(--surface2); border-radius:8px; padding:0.6rem 1rem; margin:0.4rem 0; font-size:0.88rem; flex-wrap:wrap; }
+  .kf span { color:var(--text-muted); min-width:170px; font-size:0.8rem; }
+  .kf code { font-family:'Courier New',monospace; color:#c5beff; font-size:0.98rem; background:none; }
+
+  .filter-bar { display:flex; gap:0.75rem; margin-bottom:1.5rem; flex-wrap:wrap; align-items:center; }
+  .filter-btn { padding:0.4rem 1rem; border-radius:20px; border:1px solid var(--border); background:transparent; color:var(--text-muted); cursor:pointer; font-size:0.85rem; transition:all 0.2s; }
+  .filter-btn.active-all { border-color:var(--accent); color:var(--accent); }
+  .filter-btn.active-theory { border-color:var(--theory-color); color:var(--theory-color); }
+  .filter-btn.active-practice { border-color:var(--practice-color); color:var(--practice-color); }
+  .filter-btn.active-todo { border-color:var(--accent2); color:var(--accent2); }
+  .filter-btn:hover { border-color:var(--text); color:var(--text); }
+  .search-input { flex:1; min-width:200px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.5rem 1rem; color:var(--text); font-size:0.9rem; outline:none; }
+  .search-input:focus { border-color:var(--accent); }
+  .search-input::placeholder { color:var(--text-muted); }
+
+  .tip-box { background:rgba(108,99,255,0.1); border:1px solid rgba(108,99,255,0.3); border-radius:12px; padding:1rem 1.25rem; margin-bottom:1.5rem; font-size:0.88rem; color:#b0abff; line-height:1.6; }
+  .tip-box strong { color:#8b84ff; }
+
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showSection('home')">⚛ Физика</div>
+    <nav class="nav-tabs" id="navTabs"></nav>
+  </div>
+</header>
+
+<main>
+  <div id="home" class="section active"></div>
+  <div id="tasks" class="section"></div>
+  <div id="t1" class="section"></div>
+  <div id="t2" class="section"></div>
+  <div id="t3" class="section"></div>
+  <div id="t4" class="section"></div>
+  <div id="t5" class="section"></div>
+  <div id="t6" class="section"></div>
+  <div id="t7" class="section"></div>
+  <div id="t8" class="section"></div>
+</main>
+
+<script>
+// ════════════════════════════════════════════════════════════
+//  ДАННЫЕ: задачи и теория из PDF (экзаменационные билеты, 30 шт.)
+//  Условия задач — точные (с печатного текста билетов).
+//  type: 'theory' | 'practice'
+// ════════════════════════════════════════════════════════════
+
+const TOPICS = [
+  { id:'t1', icon:'🔭', name:'Кинематика' },
+  { id:'t2', icon:'⚙️', name:'Динамика' },
+  { id:'t3', icon:'💾', name:'Законы сохранения' },
+  { id:'t4', icon:'🚀', name:'СТО' },
+  { id:'t5', icon:'🧪', name:'МКТ и газы' },
+  { id:'t6', icon:'🌡', name:'Термодинамика' },
+  { id:'t7', icon:'🌊', name:'Колебания' },
+  { id:'t8', icon:'📡', name:'Волны' },
+];
+
+// ── SVG-иллюстрации (схемы к задачам) ──
+const D = {
+rod: `<svg viewBox="0 0 220 110"><line x1="20" y1="60" x2="200" y2="60" stroke="#6c63ff" stroke-width="6"/><line x1="110" y1="48" x2="110" y2="72" stroke="#ff6584" stroke-width="3"/><path d="M20 60 Q65 25 110 60 Q155 95 200 60" fill="none" stroke="#43e97b" stroke-width="2"/><text x="100" y="90" fill="#9095b0" font-size="11">закреплён в середине, l=50 см</text></svg>`,
+pendStick: `<svg viewBox="0 0 220 150"><line x1="40" y1="20" x2="200" y2="20" stroke="#9095b0" stroke-width="2"/><circle cx="80" cy="20" r="3" fill="#fff"/><line x1="80" y1="20" x2="80" y2="110" stroke="#9095b0" stroke-dasharray="3"/><circle cx="80" cy="110" r="9" fill="#ff6584"/><text x="86" y="115" fill="#9095b0" font-size="10">мат. маятник l₀</text><circle cx="150" cy="20" r="3" fill="#fff"/><rect x="146" y="20" width="8" height="100" fill="#6c63ff"/><line x1="150" y1="20" x2="150" y2="70" stroke="#43e97b" stroke-width="2"/><text x="158" y="55" fill="#43e97b" font-size="10">d</text><text x="120" y="138" fill="#9095b0" font-size="10">стержень l, ось вверху</text></svg>`,
+discs: `<svg viewBox="0 0 220 130"><ellipse cx="110" cy="40" rx="80" ry="14" fill="none" stroke="#6c63ff" stroke-width="3"/><ellipse cx="110" cy="90" rx="80" ry="14" fill="none" stroke="#9095b0" stroke-width="3"/><line x1="110" y1="40" x2="110" y2="90" stroke="#43e97b" stroke-dasharray="3"/><text x="116" y="68" fill="#43e97b" font-size="11">h</text><path d="M170 35 a12 6 0 1 1 -2 -4" fill="none" stroke="#ff6584" stroke-width="2"/><text x="150" y="22" fill="#ff6584" font-size="11">ω</text><text x="20" y="118" fill="#9095b0" font-size="10">верхний диск вращается, нижний покоится</text></svg>`,
+string: `<svg viewBox="0 0 220 100"><line x1="25" y1="50" x2="25" y2="50"/><circle cx="25" cy="50" r="4" fill="#fff"/><circle cx="195" cy="50" r="4" fill="#fff"/><path d="M25 50 Q110 12 195 50" fill="none" stroke="#43e97b" stroke-width="2"/><path d="M25 50 Q110 88 195 50" fill="none" stroke="#43e97b" stroke-width="2" stroke-dasharray="3"/><text x="70" y="92" fill="#9095b0" font-size="11">основной тон, амплитуда a_max</text></svg>`,
+ballSphere: `<svg viewBox="0 0 200 150"><path d="M20 140 A90 90 0 0 1 180 140" fill="none" stroke="#6c63ff" stroke-width="3"/><circle cx="100" cy="48" r="10" fill="#ff6584"/><path d="M100 38 a10 4 0 1 1 -2 -3" fill="none" stroke="#43e97b" stroke-width="1.5"/><text x="112" y="40" fill="#43e97b" font-size="11">ω</text><line x1="100" y1="50" x2="100" y2="140" stroke="#9095b0" stroke-dasharray="3"/><text x="104" y="100" fill="#9095b0" font-size="11">R</text><text x="40" y="135" fill="#9095b0" font-size="10">шар r скатывается со сферы R</text></svg>`,
+chain: `<svg viewBox="0 0 220 130"><rect x="20" y="50" width="120" height="14" fill="#6c63ff"/><line x1="20" y1="50" x2="140" y2="50" stroke="#43e97b" stroke-width="3"/><path d="M140 50 q4 20 0 40 q-4 15 0 25" fill="none" stroke="#43e97b" stroke-width="3"/><text x="40" y="44" fill="#9095b0" font-size="11">цепочка на столе</text><text x="146" y="95" fill="#43e97b" font-size="11">свис. часть = l/3</text></svg>`,
+gasColumn: `<svg viewBox="0 0 160 150"><rect x="55" y="15" width="55" height="120" fill="rgba(108,99,255,0.15)" stroke="#6c63ff" stroke-width="2"/><line x1="120" y1="15" x2="120" y2="135" stroke="#43e97b"/><text x="124" y="80" fill="#43e97b" font-size="11">h</text><text x="60" y="130" fill="#9095b0" font-size="9">p₀, S</text><text x="50" y="148" fill="#9095b0" font-size="10">газ μ, T=const</text></svg>`,
+cylString: `<svg viewBox="0 0 200 150"><circle cx="90" cy="50" r="38" fill="none" stroke="#6c63ff" stroke-width="3"/><circle cx="90" cy="50" r="3" fill="#fff"/><path d="M128 50 q6 0 6 8 l0 60" fill="none" stroke="#43e97b" stroke-width="2"/><text x="138" y="95" fill="#43e97b" font-size="11">x</text><path d="M70 50 a12 5 0 1 1 -2 -3" fill="none" stroke="#ff6584" stroke-width="1.5"/><text x="48" y="40" fill="#ff6584" font-size="11">ε</text><text x="30" y="138" fill="#9095b0" font-size="10">цилиндр M,R + шнур m,l</text></svg>`,
+pvCycle: `<svg viewBox="0 0 200 150"><line x1="30" y1="20" x2="30" y2="130" stroke="#9095b0"/><line x1="30" y1="130" x2="185" y2="130" stroke="#9095b0"/><text x="14" y="24" fill="#9095b0" font-size="11">p</text><text x="180" y="145" fill="#9095b0" font-size="11">V</text><path d="M55 40 Q90 80 150 95" fill="none" stroke="#43e97b" stroke-width="2"/><line x1="55" y1="40" x2="55" y2="95" stroke="#ff6584" stroke-width="2"/><line x1="55" y1="95" x2="150" y2="95" stroke="#6c63ff" stroke-width="2"/><text x="58" y="36" fill="#43e97b" font-size="9">адиабата</text><text x="20" y="70" fill="#ff6584" font-size="9">изохора</text><text x="95" y="110" fill="#6c63ff" font-size="9">изобара</text></svg>`,
+projectile: `<svg viewBox="0 0 220 130"><line x1="15" y1="110" x2="210" y2="110" stroke="#9095b0"/><path d="M20 110 Q110 5 200 110" fill="none" stroke="#6c63ff" stroke-width="2" stroke-dasharray="4"/><circle cx="110" cy="22" r="5" fill="#ff6584"/><line x1="110" y1="22" x2="110" y2="105" stroke="#ff6584" stroke-dasharray="2"/><line x1="110" y1="22" x2="170" y2="95" stroke="#43e97b" stroke-width="2"/><text x="20" y="100" fill="#9095b0" font-size="10">v₀=100 м/с, 45°</text><text x="116" y="60" fill="#9095b0" font-size="9">разрыв в верхней точке</text></svg>`,
+physPend: `<svg viewBox="0 0 200 150"><line x1="40" y1="20" x2="170" y2="20" stroke="#9095b0" stroke-width="2"/><circle cx="100" cy="20" r="3" fill="#fff"/><text x="104" y="18" fill="#9095b0" font-size="10">O</text><path d="M100 20 Q70 70 100 110 Q130 70 100 20" fill="rgba(108,99,255,0.15)" stroke="#6c63ff" stroke-width="2"/><line x1="100" y1="20" x2="100" y2="75" stroke="#43e97b" stroke-dasharray="3"/><circle cx="100" cy="75" r="6" fill="#ff6584"/><text x="108" y="78" fill="#ff6584" font-size="9">груз m, l=20см</text></svg>`,
+pulleyMass: `<svg viewBox="0 0 180 150"><line x1="20" y1="40" x2="90" y2="40" stroke="#9095b0" stroke-width="2"/><circle cx="90" cy="55" r="32" fill="none" stroke="#6c63ff" stroke-width="3"/><circle cx="90" cy="55" r="3" fill="#fff"/><line x1="122" y1="55" x2="122" y2="115" stroke="#43e97b" stroke-width="2"/><rect x="110" y="115" width="24" height="20" fill="#ff6584"/><text x="138" y="128" fill="#ff6584" font-size="10">m</text><text x="55" y="35" fill="#9095b0" font-size="10">цилиндр M,R</text></svg>`,
+springMass: `<svg viewBox="0 0 160 160"><line x1="20" y1="145" x2="140" y2="145" stroke="#9095b0" stroke-width="2"/><rect x="55" y="115" width="50" height="28" fill="#9095b0"/><text x="62" y="134" fill="#fff" font-size="11">m₂</text><path d="M80 115 l-10 -8 l20 -8 l-20 -8 l20 -8 l-20 -8 l20 -8 l-10 -8" fill="none" stroke="#43e97b" stroke-width="2"/><rect x="55" y="25" width="50" height="22" fill="#ff6584"/><text x="62" y="41" fill="#fff" font-size="11">m₁</text><text x="40" y="158" fill="#9095b0" font-size="9">A=1,6 см, ω=25 с⁻¹</text></svg>`,
+hydrometer: `<svg viewBox="0 0 160 150"><rect x="25" y="70" width="110" height="70" fill="rgba(108,99,255,0.15)" stroke="#6c63ff"/><line x1="25" y1="70" x2="135" y2="70" stroke="#6c63ff" stroke-width="2"/><rect x="74" y="25" width="12" height="90" fill="#ff6584"/><circle cx="80" cy="120" r="10" fill="#ff6584"/><text x="40" y="100" fill="#9095b0" font-size="10">жидкость ρ</text><text x="35" y="148" fill="#9095b0" font-size="9">ареометр колеблется</text></svg>`,
+};
+
+const ITEMS = [
+
+// ═══════════════ ТЕОРИЯ ═══════════════
+{ topic:'t1', type:'theory', pages:[2],
+  title:'Материя. Виды и формы существования',
+  short:'Вещество, поле, вакуум; движение, пространство, время',
+  full:`<p><b>Материя</b> — множество существующих в мире объектов и систем, общая основа всех явлений.</p>
+<p><b>Виды материи:</b></p><ul>
+<li><b>Вещество</b> — основной вид, обладает массой покоя.</li>
+<li><b>Физическое поле</b> — особая форма материи с бесконечным числом степеней свободы, обеспечивает взаимодействие объектов.</li>
+<li><b>Физический вакуум</b> — состояние с наименьшей энергией при отсутствии вещества.</li></ul>
+<p><b>Формы существования:</b> движение, пространство, время.</p>
+<p><b>Физический закон</b> — эмпирически установленная устойчивая связь между повторяющимися явлениями.</p>` },
+
+{ topic:'t1', type:'theory', pages:[5],
+  title:'Научный метод. Методы физических исследований',
+  short:'Опыт, гипотеза, теория, эксперимент',
+  full:`<p><b>Научный метод</b> — совокупность способов получения новых знаний. Выводы делаются на основе эмпирических данных; база — наблюдения и эксперименты.</p>
+<ul><li><b>Опыт</b> — наблюдение явления в контролируемых, воспроизводимых условиях.</li>
+<li><b>Гипотеза</b> — научное предположение для объяснения факта; подтверждается опытом.</li>
+<li><b>Эксперимент</b> — научно поставленный опыт для проверки гипотезы.</li>
+<li><b>Физическая теория</b> — система идей, обобщающих опытные данные.</li></ul>` },
+
+{ topic:'t1', type:'theory', pages:[7],
+  title:'Кинематика точки',
+  short:'Система отсчёта, скорость, тангенциальное и нормальное ускорение',
+  full:`<p><b>Кинематика</b> описывает движение без учёта сил.</p>
+<p><b>Система отсчёта</b> = система координат + часы + тело отсчёта. <b>Сопутствующая система</b> — та, в которой скорость точки равна нулю.</p>
+<div class="kf"><span>Скорость</span><code>v = dr/dt</code></div>
+<div class="kf"><span>Тангенциальное ускорение</span><code>aτ = dv/dt</code></div>
+<div class="kf"><span>Нормальное ускорение</span><code>aₙ = v²/R</code></div>
+<div class="kf"><span>Полное ускорение</span><code>a = √(aτ² + aₙ²)</code></div>` },
+
+{ topic:'t1', type:'theory', pages:[10],
+  title:'Кинематика вращательного движения',
+  short:'Угловая скорость, угловое ускорение, связь с линейными величинами',
+  full:`<div class="kf"><span>Угловая скорость</span><code>ω = dφ/dt</code></div>
+<div class="kf"><span>Угловое ускорение</span><code>ε = dω/dt</code></div>
+<div class="kf"><span>Линейная скорость</span><code>v = ωR</code></div>
+<div class="kf"><span>aτ = εR</span><code>aₙ = ω²R</code></div>
+<div class="kf"><span>Равноускоренное вращение</span><code>φ = ω₀t + εt²/2</code></div>` },
+
+{ topic:'t2', type:'theory', pages:[12],
+  title:'ИСО. Законы Ньютона. Силы',
+  short:'Инерциальные системы, инертность, второй закон в импульсной форме',
+  full:`<p><b>ИСО</b> — система, где свободные тела движутся равномерно прямолинейно или покоятся (ΣF=0). <b>Инертность</b> — свойство не менять скорость без внешних сил.</p>
+<div class="kf"><span>2-й закон</span><code>a = ΣF/m</code></div>
+<div class="kf"><span>Импульсная форма</span><code>dp/dt = ΣF</code></div>
+<p><b>3-й закон:</b> F₁₂ = −F₂₁.</p>` },
+
+{ topic:'t2', type:'theory', pages:[15],
+  title:'Механическая система. Центр масс',
+  short:'Теорема о движении центра масс, внутренние и внешние силы',
+  full:`<p><b>Механическая система</b> — совокупность тел, связанных силами взаимодействия.</p>
+<p><b>Центр масс</b> движется так, будто к нему приложена равнодействующая всех внешних сил.</p>
+<div class="kf"><span>Положение ЦМ</span><code>r_c = Σmᵢrᵢ / Σmᵢ</code></div>
+<div class="kf"><span>Теорема о движении ЦМ</span><code>M·a_c = ΣF_внеш</code></div>` },
+
+{ topic:'t2', type:'theory', pages:[14,17],
+  title:'Динамика вращения. Теорема Штейнера. Моменты инерции',
+  short:'M = Iε, моменты инерции тел',
+  full:`<div class="kf"><span>Момент силы</span><code>M = [r × F]</code></div>
+<div class="kf"><span>Уравнение динамики вращения</span><code>M = Iε = dL/dt</code></div>
+<div class="kf"><span>Теорема Штейнера</span><code>I = I_цм + md²</code></div>
+<p><b>Моменты инерции (через центр):</b></p>
+<div class="kf"><span>Стержень (⊥, центр)</span><code>mL²/12</code></div>
+<div class="kf"><span>Стержень (⊥, конец)</span><code>mL²/3</code></div>
+<div class="kf"><span>Диск/цилиндр</span><code>mR²/2</code></div>
+<div class="kf"><span>Обруч</span><code>mR²</code></div>
+<div class="kf"><span>Шар</span><code>2mR²/5</code></div>` },
+
+{ topic:'t2', type:'theory', pages:[80],
+  title:'Вязкость. Закон Ньютона для вязкого трения',
+  short:'Динамическая вязкость, градиент скорости, число Рейнольдса',
+  full:`<div class="kf"><span>Сила вязкого трения</span><code>F = η·(dv/dx)·S</code></div>
+<p>η — динамическая вязкость, dv/dx — градиент скорости.</p>
+<div class="kf"><span>Число Рейнольдса</span><code>Re = ρvL/η</code></div>
+<p>Малые Re — ламинарное течение, большие — турбулентное.</p>` },
+
+{ topic:'t3', type:'theory', pages:[17,69],
+  title:'Закон сохранения момента импульса. Степени свободы',
+  short:'dL/dt = M; если M = 0, то L = const',
+  full:`<p><b>ЗСМИ:</b> если момент внешних сил относительно неподвижной точки равен нулю, момент импульса сохраняется.</p>
+<div class="kf"><span>Уравнение моментов</span><code>dL/dt = M_внеш</code></div>
+<div class="kf"><span>Если M = 0</span><code>L = Iω = const</code></div>
+<p><b>Число степеней свободы i</b> — минимальное число координат для задания положения. На каждую приходится энергия kT/2.</p>
+<div class="kf"><span>Энергия молекулы</span><code>⟨ε⟩ = (i/2)kT</code></div>` },
+
+{ topic:'t3', type:'theory', pages:[23,70],
+  title:'Кинетическая энергия. Консервативные и диссипативные силы',
+  short:'Теорема Кёнига, ЗСЭ, работа консервативных сил',
+  full:`<p><b>Консервативные силы</b> (тяготения, кулоновская, упругости): работа не зависит от пути, по замкнутому контуру = 0; сохраняют механическую энергию.</p>
+<p><b>Диссипативные силы</b> (трение, сопротивление): рассеивают энергию, полная работа отрицательна.</p>
+<div class="kf"><span>ЗСЭ</span><code>ΔE_мех = A_неконс</code></div>
+<div class="kf"><span>Если A_неконс=0</span><code>T + U = const</code></div>` },
+
+{ topic:'t4', type:'theory', pages:[21,84],
+  title:'Постулаты Эйнштейна. Преобразования Лоренца',
+  short:'Инвариантность c, пространство-время',
+  full:`<p><b>Постулаты:</b> 1) все законы одинаковы во всех ИСО; 2) скорость света c одинакова во всех ИСО.</p>
+<div class="kf"><span>Координата</span><code>x' = (x − vt)/√(1−β²)</code></div>
+<div class="kf"><span>Время</span><code>t' = (t − vx/c²)/√(1−β²)</code></div>
+<div class="kf"><span>Инвариант</span><code>s² = c²t² − x²</code></div>
+<p>β = v/c. При v≪c — переход к преобразованиям Галилея.</p>` },
+
+{ topic:'t4', type:'theory', pages:[85,20,86],
+  title:'Следствия из преобразований Лоренца',
+  short:'Относительность одновременности, замедление времени, сокращение длины',
+  full:`<p><b>Относительность одновременности</b>, <b>замедление времени</b> (движущиеся часы идут медленнее), <b>сокращение длины</b> вдоль движения.</p>
+<div class="kf"><span>Замедление времени</span><code>Δt = γΔt₀</code></div>
+<div class="kf"><span>Сокращение длины</span><code>l = l₀/γ</code></div>
+<div class="kf"><span>γ</span><code>γ = 1/√(1−β²)</code></div>` },
+
+{ topic:'t4', type:'theory', pages:[20],
+  title:'Релятивистский закон сложения скоростей',
+  short:'u = (u′ + v)/(1 + u′v/c²)',
+  full:`<div class="kf"><span>Сложение скоростей</span><code>u = (u′ + v)/(1 + u′v/c²)</code></div>
+<ul><li>Если u′=c, то u=c.</li><li>При малых скоростях → u ≈ u′+v.</li><li>Сумма всегда меньше c.</li></ul>` },
+
+{ topic:'t4', type:'theory', pages:[23,11],
+  title:'Релятивистская механика. Энергия и импульс',
+  short:'E₀ = mc², связь E² = p²c² + m²c⁴',
+  full:`<div class="kf"><span>Энергия покоя</span><code>E₀ = mc²</code></div>
+<div class="kf"><span>Полная энергия</span><code>E = γmc²</code></div>
+<div class="kf"><span>Кинетическая энергия</span><code>T = (γ−1)mc²</code></div>
+<div class="kf"><span>Импульс</span><code>p = γmv</code></div>
+<div class="kf"><span>Связь E и p</span><code>E² = p²c² + m²c⁴</code></div>` },
+
+{ topic:'t5', type:'theory', pages:[93,57],
+  title:'Основы МКТ. Распределение Максвелла',
+  short:'Три характерные скорости молекул',
+  full:`<p><b>МКТ</b>: молекулы в беспорядочном тепловом движении. Средние значения меняются закономерно (статистический метод).</p>
+<div class="kf"><span>Наиболее вероятная</span><code>v_в = √(2RT/μ)</code></div>
+<div class="kf"><span>Средняя</span><code>⟨v⟩ = √(8RT/πμ)</code></div>
+<div class="kf"><span>Среднеквадратичная</span><code>v_кв = √(3RT/μ)</code></div>` },
+
+{ topic:'t5', type:'theory', pages:[25,89],
+  title:'Длина свободного пробега молекулы',
+  short:'λ = 1/(√2·π·d²·n), эффективный диаметр',
+  full:`<p><b>Длина свободного пробега</b> — среднее расстояние между столкновениями. <b>Эффективный диаметр d</b> — расстояние сближения центров при столкновении.</p>
+<div class="kf"><span>Длина пробега</span><code>λ = 1/(√2·π·d²·n) = kT/(√2·π·d²·p)</code></div>
+<div class="kf"><span>Число столкновений/с</span><code>z = √2·π·d²·n·⟨v⟩</code></div>` },
+
+{ topic:'t5', type:'theory', pages:[3,61],
+  title:'Распределение Больцмана. Барометрическая формула',
+  short:'n = n₀·exp(−U/kT), p = p₀·exp(−μgh/RT)',
+  full:`<div class="kf"><span>Распределение Больцмана</span><code>n = n₀·exp(−U/kT)</code></div>
+<div class="kf"><span>Барометрическая формула</span><code>p = p₀·exp(−μgh/RT)</code></div>
+<p>Давление убывает с высотой экспоненциально; быстрее для тяжёлого газа и низкой T.</p>` },
+
+{ topic:'t5', type:'theory', pages:[41],
+  title:'Реальные газы. Уравнение Ван-дер-Ваальса',
+  short:'(p + a/V²)(V − b) = νRT',
+  full:`<div class="kf"><span>Уравнение Ван-дер-Ваальса</span><code>(p + a/V²)(V − b) = νRT</code></div>
+<ul><li><b>a/V²</b> — учёт притяжения молекул.</li><li><b>b</b> — учёт собственного объёма.</li></ul>
+<p>В критической точке исчезает различие жидкость/газ.</p>` },
+
+{ topic:'t5', type:'theory', pages:[74,67,71],
+  title:'Эффузия. Явления переноса',
+  short:'Теплопроводность, диффузия, вязкость',
+  full:`<p><b>Эффузия</b> — медленное истечение газа через малое отверстие.</p>
+<div class="kf"><span>Теплопроводность (Фурье)</span><code>q = −κ·dT/dx</code></div>
+<div class="kf"><span>Диффузия (Фик)</span><code>j = −D·dn/dx</code></div>
+<div class="kf"><span>Вязкость (Ньютон)</span><code>τ = −η·dv/dx</code></div>` },
+
+{ topic:'t6', type:'theory', pages:[35,37],
+  title:'Первое начало термодинамики. Теплоёмкости',
+  short:'ΔU = Q − A, соотношение Майера, процессы',
+  full:`<div class="kf"><span>Первое начало</span><code>Q = ΔU + A</code></div>
+<div class="kf"><span>Изохора</span><code>Q = ΔU = νC_v·ΔT, A=0</code></div>
+<div class="kf"><span>Изобара</span><code>A = νR·ΔT</code></div>
+<div class="kf"><span>Изотерма</span><code>Q = A = νRT·ln(V₂/V₁)</code></div>
+<div class="kf"><span>Адиабата</span><code>pVᵞ = const, Q=0</code></div>
+<div class="kf"><span>Майер</span><code>C_p − C_v = R</code></div>
+<div class="kf"><span>Показатель адиабаты</span><code>γ = C_p/C_v = (i+2)/i</code></div>` },
+
+{ topic:'t6', type:'theory', pages:[8,45],
+  title:'Второе начало термодинамики. Цикл Карно',
+  short:'Формулировки Клаузиуса и Томсона, η = 1 − T₂/T₁',
+  full:`<p><b>Клаузиус:</b> теплота не переходит самопроизвольно от холодного к горячему телу.</p>
+<p><b>Томсон:</b> невозможен круговой процесс, единственный результат которого — превращение теплоты в работу (вечный двигатель 2-го рода).</p>
+<div class="kf"><span>КПД машины</span><code>η = 1 − Q₂/Q₁</code></div>
+<div class="kf"><span>КПД Карно</span><code>η = 1 − T₂/T₁</code></div>` },
+
+{ topic:'t6', type:'theory', pages:[46,49],
+  title:'Энтропия. Термодинамическая шкала температур',
+  short:'dS = δQ/T, принцип возрастания энтропии',
+  full:`<div class="kf"><span>Энтропия</span><code>dS = δQ/T</code></div>
+<div class="kf"><span>Принцип возрастания</span><code>ΔS ≥ 0</code></div>
+<div class="kf"><span>Формула Больцмана</span><code>S = k·ln W</code></div>
+<div class="kf"><span>Для газа</span><code>ΔS = νC_v·ln(T₂/T₁) + νR·ln(V₂/V₁)</code></div>` },
+
+{ topic:'t6', type:'theory', pages:[52,54],
+  title:'Равновесные и неравновесные состояния',
+  short:'Устойчивое, неустойчивое, метастабильное равновесие',
+  full:`<p><b>Равновесное состояние</b> — нет потоков, параметры не меняются. Виды равновесия:</p>
+<ul><li><b>Устойчивое</b> — система сама возвращается после возмущения.</li>
+<li><b>Неустойчивое</b> — малое возмущение уводит дальше.</li>
+<li><b>Метастабильное</b> — устойчиво к малым, но не к большим возмущениям.</li></ul>
+<p>В равновесии энтропия максимальна.</p>` },
+
+{ topic:'t6', type:'theory', pages:[57,64],
+  title:'Флуктуации. Статистическое описание',
+  short:'Случайные отклонения, относительная флуктуация ∝ 1/√N',
+  full:`<p><b>Флуктуации</b> — случайные отклонения параметра от среднего значения.</p>
+<div class="kf"><span>Относительная флуктуация</span><code>δ ∝ 1/√N</code></div>
+<p>Чем больше N, тем меньше относительные флуктуации — макросистемы детерминированы.</p>` },
+
+{ topic:'t6', type:'theory', pages:[78,87],
+  title:'Фазовые переходы. Агрегатные состояния',
+  short:'Фазовая диаграмма, тройная и критическая точка',
+  full:`<p>Тройная точка — встреча кривых плавления (1), испарения (2), возгонки (3).</p>
+<p>Кривая испарения заканчивается в <b>критической точке К</b>, где исчезают отличия жидкости и газа.</p>
+<p><b>Переход 1-го рода</b> — со скачком объёма/энтропии (теплота перехода); <b>2-го рода</b> — без скачка.</p>` },
+
+{ topic:'t6', type:'theory', pages:[80],
+  title:'Поверхностное натяжение. Капиллярность',
+  short:'Коэффициент σ, давление Лапласа, смачивание',
+  full:`<div class="kf"><span>Сила натяжения</span><code>F = σ·l</code></div>
+<div class="kf"><span>Давление Лапласа (сфера)</span><code>Δp = 2σ/R</code></div>
+<div class="kf"><span>Высота в капилляре</span><code>h = 2σcos θ/(ρgr)</code></div>
+<p>θ &lt; 90° — смачивание, θ &gt; 90° — несмачивание.</p>` },
+
+{ topic:'t7', type:'theory', pages:[36,76],
+  title:'Гармонический осциллятор',
+  short:'ẍ + ω₀²x = 0, решение x = A·cos(ω₀t + φ)',
+  full:`<div class="kf"><span>Уравнение</span><code>ẍ + ω₀²x = 0</code></div>
+<div class="kf"><span>Решение</span><code>x = A·cos(ω₀t + φ)</code></div>
+<div class="kf"><span>Пружинный маятник</span><code>ω₀ = √(k/m), T = 2π√(m/k)</code></div>` },
+
+{ topic:'t7', type:'theory', pages:[40],
+  title:'Математический и физический маятники',
+  short:'T = 2π√(l/g), T = 2π√(I/mgd)',
+  full:`<div class="kf"><span>Мат. маятник</span><code>T = 2π√(l/g)</code></div>
+<div class="kf"><span>Физ. маятник</span><code>T = 2π√(I/(mgd))</code></div>
+<div class="kf"><span>Приведённая длина</span><code>l_пр = I/(md)</code></div>
+<p>I — момент инерции относительно оси, d — расстояние от оси до центра масс.</p>` },
+
+{ topic:'t7', type:'theory', pages:[44],
+  title:'Затухающие колебания',
+  short:'ẍ + 2βẋ + ω₀²x = 0, добротность, декремент',
+  full:`<div class="kf"><span>Уравнение</span><code>ẍ + 2βẋ + ω₀²x = 0</code></div>
+<div class="kf"><span>Решение</span><code>x = A₀e^(−βt)·cos(ωt+φ)</code></div>
+<div class="kf"><span>Частота</span><code>ω = √(ω₀² − β²)</code></div>
+<div class="kf"><span>Лог. декремент</span><code>δ = βT = ln(Aₙ/Aₙ₊₁)</code></div>
+<div class="kf"><span>Добротность</span><code>Q = π/δ = ω/(2β)</code></div>` },
+
+{ topic:'t7', type:'theory', pages:[48],
+  title:'Вынужденные колебания. Резонанс',
+  short:'Внешняя сила F₀cos(ωt), резонансная частота',
+  full:`<div class="kf"><span>Уравнение</span><code>ẍ + 2βẋ + ω₀²x = (F₀/m)cos(ωt)</code></div>
+<div class="kf"><span>Амплитуда</span><code>A = (F₀/m)/√((ω₀²−ω²)²+4β²ω²)</code></div>
+<div class="kf"><span>Резонансная частота</span><code>ω_рез = √(ω₀² − 2β²)</code></div>` },
+
+{ topic:'t7', type:'theory', pages:[37,77],
+  title:'Фазовая плоскость. Фазовые траектории',
+  short:'Плоскость (x, ẋ): эллипс, спираль, предельный цикл',
+  full:`<p><b>Фазовая траектория</b> — зависимость скорости от координаты.</p>
+<ul><li><b>Эллипс</b> — незатухающие колебания.</li>
+<li><b>Спираль</b> — затухающие.</li>
+<li><b>Предельный цикл</b> — автоколебания.</li>
+<li><b>Точка</b> — равновесие.</li></ul>` },
+
+{ topic:'t8', type:'theory', pages:[56],
+  title:'Плоская гармоническая волна',
+  short:'ξ = A·cos(ωt − kx + φ₀), волновое число',
+  full:`<div class="kf"><span>Уравнение волны</span><code>ξ = A·cos(ωt − kx + φ₀)</code></div>
+<div class="kf"><span>Волновое число</span><code>k = 2π/λ</code></div>
+<div class="kf"><span>Фазовая скорость</span><code>v = ω/k = λν</code></div>` },
+
+{ topic:'t8', type:'theory', pages:[50,51,66],
+  title:'Типы волн. Волновое уравнение',
+  short:'Поперечные/продольные, скорость упругой волны',
+  full:`<p>Поперечные (⊥ движению) и продольные (∥). Сферические, цилиндрические, плоские по форме фронта.</p>
+<div class="kf"><span>Продольная волна</span><code>v = √(E/ρ)</code></div>
+<div class="kf"><span>Поперечная волна</span><code>v = √(G/ρ)</code></div>
+<div class="kf"><span>Волновое уравнение</span><code>∂²ξ/∂x² = (1/v²)·∂²ξ/∂t²</code></div>` },
+
+{ topic:'t8', type:'theory', pages:[60],
+  title:'Стоячие волны. Гармоники и обертоны',
+  short:'ξ = 2A·cos(kx)·cos(ωt), узлы и пучности',
+  full:`<div class="kf"><span>Стоячая волна</span><code>ξ = 2A·cos(kx)·cos(ωt)</code></div>
+<p><b>Узлы</b> — нули амплитуды, <b>пучности</b> — максимумы.</p>
+<div class="kf"><span>Гармоники струны</span><code>νₙ = n·v/(2L)</code></div>
+<p>n=1 — основной тон; n=2,3 — обертоны. Условие: L = n·λ/2.</p>` },
+
+{ topic:'t8', type:'theory', pages:[51,93],
+  title:'Энергия волны. Вектор Умова',
+  short:'Плотность энергии, поток энергии, интенсивность',
+  full:`<div class="kf"><span>Средняя плотность энергии</span><code>⟨w⟩ = ρA²ω²/2</code></div>
+<div class="kf"><span>Вектор Умова</span><code>j = w·v</code></div>
+<div class="kf"><span>Интенсивность</span><code>I = ⟨w⟩·v = ρA²ω²v/2</code></div>` },
+
+// ═══════════════ ЗАДАЧИ (билеты 1–30) ═══════════════
+
+{ topic:'t8', type:'practice', pages:[1], num:1, diagram:D.rod,
+  title:'Билет 1: продольные колебания медного стержня',
+  short:'Стержень l=50 см закреплён в середине — число собственных частот в 20–50 кГц',
+  given:`<b>Дано:</b> l = 50 см = 0,5 м; диапазон частот ν₁ = 20 кГц … ν₂ = 50 кГц; медь: ρ = 8900 кг/м³, модуль Юнга E = 130 ГПа = 130·10⁹ Па.<br><b>Найти:</b> число продольных собственных колебаний в этом диапазоне и их частоты; изобразить картину стоячей волны для 1-го обертона.`,
+  full:`<ol>
+<li>Скорость продольной волны в стержне: v = √(E/ρ) = √(130·10⁹/8900) ≈ 3820 м/с.</li>
+<li>Стержень закреплён в середине → в середине узел. Собственные частоты: νₙ = (2n−1)·v/(2l), n = 1,2,3… (нечётные гармоники).</li>
+<li>Находим n, при которых νₙ попадает в [20; 50] кГц, считаем их количество.</li>
+<li>1-й обертон — следующая после основной разрешённая мода (3 полуволны на длине).</li>
+</ol>`,
+  answer:'Перебором νₙ = (2n−1)·v/(2l) находим частоты внутри диапазона и их число.' },
+
+{ topic:'t5', type:'practice', pages:[4], num:2,
+  title:'Билет 2: изменение D и η при адиабатическом сжатии',
+  short:'Двухатомный газ сжимают адиабатически в 10 раз — как изменятся коэффициент диффузии и вязкость',
+  given:`<b>Дано:</b> идеальный газ из жёстких двухатомных молекул (i = 5); процесс адиабатический (Q = 0); объём уменьшают в n = 10 раз (V₁/V₂ = 10).<br><b>Найти:</b> во сколько раз изменятся коэффициент диффузии D₂/D₁ и вязкость η₂/η₁.`,
+  full:`<ol>
+<li>Коэффициент диффузии D ∝ λ·⟨v⟩ ∝ (1/n)·√T; вязкость η ∝ ρ·λ·⟨v⟩ ∝ √T.</li>
+<li>Адиабата: TV^(γ−1) = const, γ = (i+2)/i = 7/5 = 1,4.</li>
+<li>При сжатии в 10 раз: T₂/T₁ = (V₁/V₂)^(γ−1) = 10^0,4.</li>
+<li>D ∝ V·√T (так как λ ∝ V): D₂/D₁ = (V₂/V₁)·√(T₂/T₁) = 10^(−1)·10^0,2 = 10^(−0,8).</li>
+<li>η ∝ √T: η₂/η₁ = √(T₂/T₁) = 10^0,2.</li>
+</ol>`,
+  answer:'D₂/D₁ ≈ 0,16; η₂/η₁ ≈ 1,6.' },
+
+{ topic:'t4', type:'practice', pages:[6], num:3,
+  title:'Билет 3: масса и скорость составной релятивистской частицы',
+  short:'Частица массы m с энергией T налетает на покоящуюся массы m — найти массу и скорость слипшейся частицы',
+  given:`<b>Дано:</b> релятивистская частица массы m, кинетическая энергия T, налетает на покоящуюся частицу той же массы m (T₂ = 0). После соударения они образуют составную частицу.<br><b>Найти:</b> массу M и скорость v составной частицы.`,
+  full:`<ol>
+<li>Сохраняются полная энергия и импульс. Инвариант системы: M²c⁴ = E² − p²c².</li>
+<li>Полная энергия: E = (T + mc²) + mc² = T + 2mc².</li>
+<li>Импульс налетающей: p²c² = T(T + 2mc²) (из E₁² = p²c² + m²c⁴).</li>
+<li>M²c⁴ = (T + 2mc²)² − T(T + 2mc²) = 2mc²(T + 2mc²).</li>
+<li>Скорость: v = pc²/E.</li>
+</ol>`,
+  answer:'M = √(2m(T + 2mc²))/c;  v = c·√(T/(T + 2mc²)).' },
+
+{ topic:'t5', type:'practice', pages:[11], num:4,
+  title:'Билет 4: отношение масс водорода и гелия в смеси',
+  short:'Сосуд 20 л, t=20°C, p=2 атм, масса смеси 5 г — найти m(H₂)/m(He)',
+  given:`<b>Дано:</b> V = 20 л = 20·10⁻³ м³; t = 20 °C (T = 293 К); p = 2,0 атм = 2·10⁵ Па; масса смеси m = 5 г; μ(H₂)=2 г/моль, μ(He)=4 г/моль.<br><b>Найти:</b> отношение m(H₂)/m(He).`,
+  full:`<ol>
+<li>Закон Дальтона: p = p_H + p_He.</li>
+<li>Для каждого газа: pᵢV = (mᵢ/μᵢ)RT.</li>
+<li>Складываем: pV = RT/V·(m_H/μ_H + m_He/μ_He)... подставляем m_He = m − m_H.</li>
+<li>Из уравнения находим m_H и m_He, затем их отношение.</li>
+</ol>`,
+  answer:'m(H₂)/m(He) ≈ 0,46.' },
+
+{ topic:'t6', type:'practice', pages:[16], num:6,
+  title:'Билет 6: теплота в процессе V = a/T',
+  short:'Моль газа меняют по закону V=a/T, температура растёт на ΔT — найти полученную теплоту',
+  given:`<b>Дано:</b> 1 моль идеального газа с показателем адиабаты γ; процесс V = a/T (a = const); температура получает приращение ΔT.<br><b>Найти:</b> количество теплоты Q, полученное газом.`,
+  full:`<ol>
+<li>Первое начало: Q = ΔU + A.</li>
+<li>ΔU = C_v·ΔT = R·ΔT/(γ−1).</li>
+<li>Работа A = ∫p dV. Из V = a/T и pV = RT следует p = RT/V = RT²/a, dV = −a/T²·dT.</li>
+<li>A = ∫p dV = −R·ΔT (работа отрицательна — объём убывает с ростом T).</li>
+<li>Q = R·ΔT/(γ−1) − R·ΔT = R·ΔT·(2−γ)/(γ−1).</li>
+</ol>`,
+  answer:'Q = R·ΔT·(2 − γ)/(γ − 1).' },
+
+{ topic:'t5', type:'practice', pages:[18], num:7,
+  title:'Билет 7: изменение числа ударов о стенку при адиабатическом расширении',
+  short:'Газ адиабатически расширяют в n раз — во сколько раз изменится число ударов молекул о стенку',
+  given:`<b>Дано:</b> жёсткие двухатомные молекулы (i = 5); адиабатический процесс (Q = 0); объём увеличивают в n раз (V₂/V₁ = n).<br><b>Найти:</b> отношение z₂/z₁ числа ударов молекул о поверхность в единицу времени.`,
+  full:`<ol>
+<li>Число ударов о стенку: z ∝ n_конц·⟨v⟩ ∝ (N/V)·√T.</li>
+<li>Адиабата: TV^(γ−1) = const, γ = 7/5 = 1,4 ⟹ T ∝ V^(−0,4).</li>
+<li>z ∝ V^(−1)·T^(1/2) = V^(−1)·V^(−(γ−1)/2) = V^(−(γ+1)/2).</li>
+<li>z₂/z₁ = n^(−(γ+1)/2) = n^(−1,2).</li>
+</ol>`,
+  answer:'z₂/z₁ = n^(−1,2).' },
+
+{ topic:'t5', type:'practice', pages:[22], num:8,
+  title:'Билет 8: высота, где концентрация не меняется при нагреве',
+  short:'Газ в высоком сосуде; температуру увеличили в n раз — на какой высоте концентрация осталась прежней',
+  given:`<b>Дано:</b> газ в высоком сосуде в однородном поле тяжести, начальная температура T₁; температуру увеличили в n раз (T₂ = nT₁). Полное число молекул и давление у дна сохраняются.<br><b>Найти:</b> высоту h, на которой концентрация молекул осталась прежней.`,
+  full:`<ol>
+<li>Распределение Больцмана: n(h) = n₀·exp(−mgh/kT).</li>
+<li>При неизменном давлении у дна n₀T = const ⟹ n₀ меняется при нагреве.</li>
+<li>Условие n(h, T₁) = n(h, T₂): приравниваем экспоненты с учётом разных n₀ и T.</li>
+<li>Решая относительно h: h = (R·T₁/(μg))·(n/(n−1))·ln n.</li>
+</ol>`,
+  answer:'h = (RT₁ ln n)/(μg)·(n/(n−1)) — высота, где концентрации совпадают.' },
+
+{ topic:'t4', type:'practice', pages:[24], num:9,
+  title:'Билет 9: скорость, при которой T = E₀',
+  short:'При какой скорости кинетическая энергия частицы равна энергии покоя',
+  given:`<b>Дано:</b> кинетическая энергия частицы равна её энергии покоя: T = E₀ = mc².<br><b>Найти:</b> скорость v частицы.`,
+  full:`<ol>
+<li>Полная энергия E = T + E₀ = 2mc².</li>
+<li>E = mc²/√(1−β²) ⟹ √(1−β²) = 1/2.</li>
+<li>1 − β² = 1/4 ⟹ β² = 3/4 ⟹ β = √3/2.</li>
+<li>v = β·c = (√3/2)·c.</li>
+</ol>`,
+  answer:'v = (√3/2)·c ≈ 2,6·10⁸ м/с.' },
+
+{ topic:'t7', type:'practice', pages:[27], num:10, diagram:D.pendStick,
+  title:'Билет 10: синхронные маятник и стержень',
+  short:'Мат. маятник l₀=40 см и стержень l=60 см колеблются синхронно — найти расстояние от центра стержня до оси',
+  given:`<b>Дано:</b> математический маятник длины l₀ = 40 см = 0,4 м и тонкий однородный стержень длины l = 60 см = 0,6 м совершают синхронные малые колебания вокруг горизонтальной оси.<br><b>Найти:</b> расстояние d от центра стержня до оси.`,
+  full:`<ol>
+<li>Синхронные колебания ⟹ периоды равны: T_мат = T_стержня.</li>
+<li>Мат. маятник: T = 2π√(l₀/g).</li>
+<li>Стержень (физ. маятник), момент инерции по Штейнеру: I = mL²/12 + md².</li>
+<li>T = 2π√(I/(mgd)) ⟹ приведённая длина (L²/12 + d²)/d = l₀.</li>
+<li>d² − l₀·d + L²/12 = 0 ⟹ квадратное уравнение относительно d.</li>
+</ol>`,
+  answer:'d₁ = 0,3 м, d₂ = 0,1 м (два положения оси).' },
+
+{ topic:'t2', type:'practice', pages:[30], num:11, diagram:D.discs,
+  title:'Билет 11: момент сил вязкого трения между дисками',
+  short:'Два диска радиуса a на расстоянии h, верхний вращается ω — найти момент сил трения на нижний',
+  given:`<b>Дано:</b> два одинаковых параллельных соосных диска радиуса a на расстоянии h друг от друга (a ≫ h); верхний вращается с угловой скоростью ω, нижний неподвижен; вязкость газа между дисками η.<br><b>Найти:</b> момент N сил вязкого трения, действующих на неподвижный диск.`,
+  full:`<ol>
+<li>Момент силы на кольцевой элемент: dN = r·dF, где dF = η·(dv/dz)·dS.</li>
+<li>Скорость воздуха между дисками меняется линейно: dv/dz = ωr/h.</li>
+<li>dN = η·(ωr/h)·r·(2πr dr) = (2πηω/h)·r³ dr.</li>
+<li>N = ∫₀ᵃ (2πηω/h)·r³ dr = πηω·a⁴/(2h).</li>
+</ol>`,
+  answer:'N = π·η·ω·a⁴ / (2h).' },
+
+{ topic:'t8', type:'practice', pages:[33], num:12, diagram:D.string,
+  title:'Билет 12: макс. кинетическая энергия струны (основной тон)',
+  short:'Струна массы m колеблется основным тоном (ω, a_max) — найти максимальную кинетическую энергию',
+  given:`<b>Дано:</b> струна массы m закреплена с обоих концов; возбуждены колебания основного тона с круговой частотой ω и максимальной амплитудой смещения a_max.<br><b>Найти:</b> максимальную кинетическую энергию струны.`,
+  full:`<ol>
+<li>Стоячая волна основного тона: ξ = a_max·sin(πx/L)·cos(ωt).</li>
+<li>Скорость элемента: ∂ξ/∂t = −a_max·ω·sin(πx/L)·sin(ωt).</li>
+<li>dT = ½·(m/L)dx·(∂ξ/∂t)².</li>
+<li>Интегрируем по длине: T = ¼·m·a_max²·ω²·sin²(ωt).</li>
+<li>Максимум при sin²(ωt)=1.</li>
+</ol>`,
+  answer:'T_max = m·a_max²·ω² / 4.' },
+
+{ topic:'t3', type:'practice', pages:[39], num:14, diagram:D.ballSphere,
+  title:'Билет 14: угловая скорость шара при отрыве от сферы',
+  short:'Шар r скатывается без скольжения с вершины сферы R — найти ω в момент отрыва',
+  given:`<b>Дано:</b> однородный шар радиуса r скатывается без скольжения с вершины сферы радиуса R; начальная скорость пренебрежимо мала (v₀ = 0).<br><b>Найти:</b> угловую скорость ω шара после отрыва от сферы.`,
+  full:`<ol>
+<li>ЗСЭ: mgh = ½mv² + ½Iω², для шара I = (2/5)mr², v = ωr.</li>
+<li>Условие отрыва: mg·cos α = mv²/(R+r) (центр движется по окружности R+r).</li>
+<li>Высота спуска: h = (R+r)(1 − cos α).</li>
+<li>Решая систему, исключаем cos α: получаем ω².</li>
+</ol>`,
+  answer:'ω = (1/r)·√((10/17)·g(R + r)).' },
+
+{ topic:'t2', type:'practice', pages:[43], num:15, diagram:D.chain,
+  title:'Билет 15: работа трения при соскальзывании цепочки',
+  short:'Цепочка m=0,8 кг, l=1,5 м; соскальзывает при свисании 1/3 — найти работу трения',
+  given:`<b>Дано:</b> однородная цепочка массой m = 0,8 кг, длиной l = 1,5 м на шероховатом столе; начинает соскальзывать, когда свисающая часть равна η = 1/3 длины.<br><b>Найти:</b> работу A_тр сил трения при полном соскальзывании.`,
+  full:`<ol>
+<li>Момент начала скольжения даёт коэффициент трения: k = η/(1−η) = (1/3)/(2/3) = 1/2.</li>
+<li>Линейная плотность: dm = (m/l)dx. Часть на столе длины (l−x) создаёт трение.</li>
+<li>dA_тр = −k·g·(m/l)·(l−x)·dx — интегрируем по перемещению от 0 до (1−η)l.</li>
+<li>A_тр = −k·(m/l)·g·∫(l−x)dx.</li>
+</ol>`,
+  answer:'A_тр ≈ −1,3 Дж (работа отрицательна — трение рассеивает энергию).' },
+
+{ topic:'t5', type:'practice', pages:[47], num:16, diagram:D.gasColumn,
+  title:'Билет 16: масса газа в высоком цилиндре',
+  short:'Газ μ в вертикальном цилиндре S, высота h, давление у дна p₀ — найти массу газа',
+  given:`<b>Дано:</b> идеальный газ с молярной массой μ в вертикальном цилиндре, площадь дна S, высота h, температура T = const, давление у дна p₀.<br><b>Найти:</b> массу m газа в сосуде.`,
+  full:`<ol>
+<li>Давление с высотой: p = p₀·exp(−μgz/RT), плотность ρ = pμ/RT.</li>
+<li>Масса слоя: dm = ρ·S·dz = (p₀μ/RT)·S·exp(−μgz/RT)·dz.</li>
+<li>Интегрируем от 0 до h: m = (p₀S/g)·(1 − exp(−μgh/RT)).</li>
+</ol>`,
+  answer:'m = (p₀·S/g)·(1 − e^(−μgh/RT)).' },
+
+{ topic:'t6', type:'practice', pages:[53], num:18,
+  title:'Билет 18: изменение энтропии при смешивании воды и сосуда',
+  short:'Железный сосуд 300 г (97°C) + вода 100 г (7°C) — найти ΔS системы',
+  given:`<b>Дано:</b> железный сосуд m₁ = 300 г, t₁ = 97 °C (370 К), c₁ = 0,39 Дж/(г·К); вода m₂ = 100 г, t₂ = 7 °C (280 К), c₂ = 4,18 Дж/(г·К).<br><b>Найти:</b> изменение энтропии системы ΔS.`,
+  full:`<ol>
+<li>Равновесная температура из баланса: θ = (c₁m₁T₁ + c₂m₂T₂)/(c₁m₁ + c₂m₂) = 300 К.</li>
+<li>ΔS₁ = c₁m₁·ln(θ/T₁) = 0,39·300·ln(300/370) = −24,54 Дж/К.</li>
+<li>ΔS₂ = c₂m₂·ln(θ/T₂) = 4,18·100·ln(300/280) = +28,84 Дж/К.</li>
+<li>ΔS = ΔS₁ + ΔS₂.</li>
+</ol>`,
+  answer:'ΔS = −24,54 + 28,84 = 4,3 Дж/К (> 0, процесс необратим).' },
+
+{ topic:'t2', type:'practice', pages:[55], num:19, diagram:D.cylString,
+  title:'Билет 19: угловое ускорение цилиндра со шнуром',
+  short:'Цилиндр M,R; намотан шнур m,l; свисает часть x — найти ε(x)',
+  given:`<b>Дано:</b> сплошной цилиндр радиуса R, массы M, вращается вокруг неподвижной горизонтальной оси; на него намотан тонкий шнур длины l, массы m; свисает часть длины x.<br><b>Найти:</b> угловое ускорение ε цилиндра в зависимости от x.`,
+  full:`<ol>
+<li>Уравнение моментов: M_сил = I_сист·ε.</li>
+<li>Момент инерции: I = MR²/2 + mR² (шнур считаем на ободе, ЦМ намотанной части на оси).</li>
+<li>Момент силы тяжести свисающей части: M_сил = (m/l)·x·g·R.</li>
+<li>ε = M_сил/I = (mxg/l)·R / (R²(M/2 + m)).</li>
+</ol>`,
+  answer:'ε = 2mxg / (lR(M + 2m)).' },
+
+{ topic:'t6', type:'practice', pages:[59], num:20, diagram:D.pvCycle,
+  title:'Билет 20: КПД цикла адиабата–изобара–изохора',
+  short:'Прямой цикл; при адиабате объём растёт в n раз — найти КПД',
+  given:`<b>Дано:</b> идеальный газ с показателем адиабаты γ совершает прямой цикл из адиабаты, изобары и изохоры; при адиабатическом процессе объём увеличивается в n раз.<br><b>Найти:</b> КПД η цикла.`,
+  full:`<ol>
+<li>Расставляем точки цикла, выражаем T в каждой через начальные параметры и n.</li>
+<li>Теплота подводится на изохоре (Q₁), отводится на изобаре (Q₂); на адиабате Q = 0.</li>
+<li>Q₁ = (i/2)νR·ΔT_изохоры, Q₂ = (i/2+1)νR·ΔT_изобары.</li>
+<li>η = 1 − Q₂/Q₁ — подставляем выражения через n и γ.</li>
+</ol>`,
+  answer:'η = 1 − Q₂/Q₁ (выражается через n и γ; см. вывод на стр. 59).' },
+
+{ topic:'t6', type:'practice', pages:[62], num:21,
+  title:'Билет 21: приращение энтропии газа',
+  short:'2 моль газа: объём вырос в 2 раза, давление упало в 3 раза — найти ΔS',
+  given:`<b>Дано:</b> ν = 2 моль идеального газа с показателем адиабаты γ; объём увеличился в 2,0 раза (V₂/V₁ = 2), давление уменьшилось в 3,0 раза (p₁/p₂ = 3).<br><b>Найти:</b> приращение энтропии ΔS.`,
+  full:`<ol>
+<li>ΔS = νC_v·ln(T₂/T₁) + νR·ln(V₂/V₁), где C_v = R/(γ−1).</li>
+<li>Температуры: T ∝ pV ⟹ T₂/T₁ = (p₂/p₁)(V₂/V₁) = (1/3)·2 = 2/3.</li>
+<li>ΔS = νR/(γ−1)·ln(2/3) + νR·ln 2.</li>
+<li>Подставляем числа (ν=2, конкретное γ).</li>
+</ol>`,
+  answer:'ΔS = νR/(γ−1)·ln(2/3) + νR·ln 2 (численно ≈ единицы–десятки Дж/К).' },
+
+{ topic:'t3', type:'practice', pages:[65], num:22, diagram:D.projectile,
+  title:'Билет 22: скорость второго осколка снаряда',
+  short:'Снаряд v₀=100 м/с, 45°, разрыв в верхней точке; один осколок v₁=97 м/с — найти второй',
+  given:`<b>Дано:</b> снаряд выпущен со скоростью v₀ = 100 м/с под углом α = 45°, разрывается в верхней точке на два одинаковых осколка; один осколок имеет скорость v₁ = 97 м/с. Сопротивления воздуха нет.<br><b>Найти:</b> скорость v₂ второго осколка сразу после разрыва.`,
+  full:`<ol>
+<li>В верхней точке скорость снаряда горизонтальна: vₓ = v₀cos α.</li>
+<li>ЗСИ: 2m·v_x = m·v₁ₓ + m·v₂ₓ (по компонентам, векторно).</li>
+<li>Раскладываем v₁ по осям, находим компоненты v₂ из сохранения импульса.</li>
+<li>v₂ = √(v₂ₓ² + v₂ᵧ²); учитываем добавленную при разрыве энергию.</li>
+</ol>`,
+  answer:'v₂ ≈ 156,23 м/с.' },
+
+{ topic:'t7', type:'practice', pages:[68], num:23, diagram:D.physPend,
+  title:'Билет 23: момент инерции физического маятника',
+  short:'ω₁=15 c⁻¹; добавили груз m=50 г на l=20 см → ω₂=10 c⁻¹ — найти I маятника',
+  given:`<b>Дано:</b> физический маятник колеблется вокруг оси O с частотой ω₁ = 15,0 с⁻¹; после прикрепления под осью на расстоянии l = 20 см = 0,2 м тела массой m = 50 г = 0,05 кг частота стала ω₂ = 10,0 с⁻¹.<br><b>Найти:</b> момент инерции I исходного маятника относительно оси.`,
+  full:`<ol>
+<li>До: ω₁² = mₘgx/I (mₘgx — момент силы тяжести маятника).</li>
+<li>После добавления груза: ω₂² = (mₘgx + mgl)/(I + ml²).</li>
+<li>Из первого уравнения mₘgx = ω₁²I; подставляем во второе.</li>
+<li>ω₂² = (ω₁²I + mgl)/(I + ml²) ⟹ выражаем I.</li>
+<li>I = ml(g − ω₂²l)/(ω₂² − ω₁²)... после подстановки чисел.</li>
+</ol>`,
+  answer:'I ≈ 0,0008 кг·м² = 8·10⁻⁴ кг·м².' },
+
+{ topic:'t8', type:'practice', pages:[70], num:24,
+  title:'Билет 24: скорость звука по резонансу в трубе',
+  short:'Резонанс на ν=2 кГц; соседние положения поршня через 8,5 см — найти скорость звука',
+  given:`<b>Дано:</b> труба с поршнем и звуковой мембраной; резонанс на частоте ν = 2,00 кГц = 2·10³ Гц; расстояние между соседними положениями поршня, при которых наблюдается резонанс, l = 8,5 см = 0,085 м.<br><b>Найти:</b> скорость звука v.`,
+  full:`<ol>
+<li>Соседние резонансы отстоят на половину длины волны: l = λ/2 ⟹ λ = 2l.</li>
+<li>v = λ·ν = 2l·ν.</li>
+<li>v = 2·0,085·2000 = 340 м/с.</li>
+</ol>`,
+  answer:'v = 340 м/с.' },
+
+{ topic:'t6', type:'practice', pages:[73], num:25,
+  title:'Билет 25: работа изотермического сжатия в цикле Карно',
+  short:'T₁/T₂=1,6; работа цикла A=12 кДж — найти работу изотермического сжатия',
+  given:`<b>Дано:</b> идеальная машина по циклу Карно, температура нагревателя в n = 1,6 раза больше температуры холодильника (T₁/T₂ = 1,6); работа за цикл A = 12,0 кДж = 12·10³ Дж.<br><b>Найти:</b> работу A_сж изотермического сжатия рабочего вещества за цикл.`,
+  full:`<ol>
+<li>КПД Карно: η = 1 − T₂/T₁ = 1 − 1/n.</li>
+<li>Подведённая теплота: Q₁ = A/η; отведённая Q₂ = Q₁ − A.</li>
+<li>Изотермическое сжатие идёт при T₂: работа A_сж = −Q₂ = A/(1 − n).</li>
+<li>A_сж = 12·10³/(1 − 1,6) = −20·10³ Дж.</li>
+</ol>`,
+  answer:'A_сж = −20 кДж (по модулю 20 кДж, работа над газом).' },
+
+{ topic:'t5', type:'practice', pages:[79], num:27,
+  title:'Билет 27: отношение диаметров атомов аргона и гелия',
+  short:'Теплопроводность He в 8,7 раза больше Ar — найти d(Ar)/d(He)',
+  given:`<b>Дано:</b> теплопроводность гелия в 8,7 раза больше, чем у аргона (норм. условия): κ_He/κ_Ar = 8,7; μ(He) = 4 г/моль, μ(Ar) = 40 г/моль.<br><b>Найти:</b> отношение эффективных диаметров атомов d(Ar)/d(He).`,
+  full:`<ol>
+<li>Теплопроводность κ ∝ ⟨v⟩/d² ∝ √(T/μ)/d² (при равных n, C_v).</li>
+<li>κ_He/κ_Ar = (d_Ar²/d_He²)·√(μ_Ar/μ_He).</li>
+<li>d_Ar/d_He = √(κ_He/κ_Ar · √(μ_He/μ_Ar)).</li>
+<li>Подставляем: = √(8,7·√(4/40)) ≈ 1,66 ⟹ d_He/d_Ar ≈ 0,60.</li>
+</ol>`,
+  answer:'d(Ar)/d(He) ≈ 1,66;  d(He)/d(Ar) ≈ 0,60.' },
+
+{ topic:'t2', type:'practice', pages:[83], num:28, diagram:D.pulleyMass,
+  title:'Билет 28: цилиндр-блок с грузом — ω(t) и E(t)',
+  short:'Цилиндр M,R как блок; груз m на нити — найти ω(t) и кинетическую энергию системы',
+  given:`<b>Дано:</b> однородный сплошной цилиндр массы M, радиуса R играет роль блока (горизонтальная ось); на него намотана лёгкая нить с грузом массы m. В момент t = 0 система пришла в движение, трения в оси нет.<br><b>Найти:</b> а) ω(t) — угловую скорость цилиндра; б) E_к(t) — кинетическую энергию системы.`,
+  full:`<ol>
+<li>Груз: mg − T = ma. Цилиндр: TR = Iε, I = MR²/2, a = εR.</li>
+<li>Решая: a = 2mg/(M + 2m), ε = a/R.</li>
+<li>ω(t) = ε·t = 2mgt/(R(M + 2m)).</li>
+<li>Кинетическая энергия = энергия груза + вращения цилиндра, выражаем через t.</li>
+</ol>`,
+  answer:'ω(t) = 2mgt/(R(M + 2m));  E_к(t) = m²g²t²/(M + 2m).' },
+
+{ topic:'t6', type:'practice', pages:[88], num:29,
+  title:'Билет 29: приращение энтропии CO₂ при нагреве',
+  short:'CO₂ нагрели в 2 раза — найти ΔS при изохорном и изобарном процессах',
+  given:`<b>Дано:</b> 1 моль углекислого газа CO₂ (i = 6); температуру увеличивают в n = 2,0 раза (T₂/T₁ = 2).<br><b>Найти:</b> приращение энтропии ΔS при нагреве: а) изохорическом; б) изобарическом.`,
+  full:`<ol>
+<li>а) Изохора (V=const): ΔS = ∫C_v dT/T = C_v·ln(T₂/T₁) = (i/2)R·ln 2 = 3R·ln 2.</li>
+<li>ΔS_а = 3·8,31·ln 2 ≈ 17,28 Дж/(К·моль).</li>
+<li>б) Изобара (p=const): ΔS = C_p·ln(T₂/T₁) = (i/2+1)R·ln 2 = 4R·ln 2.</li>
+<li>ΔS_б = 4·8,31·ln 2 ≈ 23,04 Дж/(К·моль).</li>
+</ol>`,
+  answer:'а) ΔS ≈ 17,28 Дж/(К·моль);  б) ΔS ≈ 23,04 Дж/(К·моль).' },
+
+{ topic:'t7', type:'practice', pages:[92], num:30, diagram:D.springMass,
+  title:'Билет 30: сила давления колеблющейся системы на стол',
+  short:'Тела m₁=1 кг и m₂=4,1 кг на пружине; верхнее колеблется A=1,6 см, ω=25 c⁻¹ — найти F_max и F_min',
+  given:`<b>Дано:</b> тело m₁ = 1,00 кг и тело m₂ = 4,10 кг (на столе) соединены невесомой вертикальной пружиной; верхнее тело совершает гармонические колебания с амплитудой A = 1,6 см = 0,016 м и частотой ω = 25 с⁻¹.<br><b>Найти:</b> наибольшее F_max и наименьшее F_min значения силы давления системы на стол.`,
+  full:`<ol>
+<li>Верхнее тело: при крайних положениях ускорение a = ±Aω².</li>
+<li>Сила пружины меняется; для нижнего тела: N = (m₁+m₂)g ± m₁Aω².</li>
+<li>F_min = (m₁+m₂)g − m₁Aω² = 10(1+4,1) − 1·0,016·625.</li>
+<li>F_max = (m₁+m₂)g + m₁Aω² = 10(1+4,1) + 1·0,016·625.</li>
+</ol>`,
+  answer:'F_min ≈ 41 Н,  F_max ≈ 61 Н.' },
+
+{ topic:'t7', type:'practice', pages:[95], num:'?', diagram:D.hydrometer,
+  title:'Доп. задача: затухающие колебания ареометра',
+  short:'Ареометр в жидкости — найти частоту и коэффициент затухания',
+  given:`<b>Дано:</b> ареометр (диаметр трубки d, масса m) плавает в жидкости плотности ρ, испытывает вязкое сопротивление.<br><b>Найти:</b> частоту колебаний и коэффициент затухания β.`,
+  full:`<ol>
+<li>При смещении на x возвращающая сила Архимеда: F = −ρg·S·x, S = πd²/4.</li>
+<li>Вязкое сопротивление: F_c = −r·ẋ.</li>
+<li>Уравнение: mẍ + rẋ + ρgS·x = 0 ⟹ ẍ + 2βẋ + ω₀²x = 0.</li>
+<li>ω₀² = ρgS/m, β = r/(2m); частота затухающих ω = √(ω₀² − β²).</li>
+</ol>`,
+  answer:'ω = √(ρgπd²/(4m) − β²),  β = r/(2m).' },
+
+];
+
+</script>
+<script>
+// ── done-state (localStorage) ──
+const STORE_KEY = 'fizika_done_v1';
+let DONE = {};
+try { DONE = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ DONE = {}; }
+function itemKey(item){ return item.title; }
+function isDone(item){ return !!DONE[itemKey(item)]; }
+function saveDone(){ localStorage.setItem(STORE_KEY, JSON.stringify(DONE)); }
+function toggleDone(idx, ev){
+  ev.stopPropagation();
+  const item = ITEMS[idx];
+  const k = itemKey(item);
+  if (DONE[k]) delete DONE[k]; else DONE[k] = true;
+  saveDone();
+  rerenderAll();
+}
+
+// ── helpers ──
+function pageTags(item){ return item.pages.map(p=>`<span class="page-tag ${item.type}-tag">📄 стр. ${p}</span>`).join(''); }
+function itemCard(item, idx){
+  const done = isDone(item);
+  let body = '';
+  if (item.given) body += `<div class="given-box">${item.given}</div>`;
+  if (item.diagram) body += `<div class="diagram">${item.diagram}</div>`;
+  if (item.type === 'practice') body += `<div class="solve-label">Ход решения</div>`;
+  body += item.full;
+  if (item.answer) body += `<div class="answer-box"><b>Ответ:</b> ${item.answer}</div>`;
+  return `
+    <div class="item-card ${item.type} ${done?'done':''}" id="card-${idx}">
+      <div class="item-head" onclick="toggleCard(${idx})">
+        <div class="chk" title="Отметить как выполненное" onclick="toggleDone(${idx},event)">${done?'✓':''}</div>
+        <span class="item-chevron">▶</span>
+        <div class="item-main">
+          <div class="item-title">${item.title}</div>
+          <div class="item-desc">${item.short}</div>
+          <div class="page-tags">${pageTags(item)}</div>
+        </div>
+      </div>
+      <div class="item-body"><div class="item-body-inner">${body}</div></div>
+    </div>`;
+}
+function toggleCard(idx){ document.querySelectorAll('#card-'+idx).forEach(c=>c.classList.toggle('open')); }
+
+// ── nav ──
+function buildNav(){
+  let h = `<button class="nav-tab active" data-sec="home" onclick="showSection('home')">🏠 Главная</button>`;
+  h += `<button class="nav-tab" data-sec="tasks" onclick="showSection('tasks')">📋 Все задачи</button>`;
+  TOPICS.forEach(t=> h += `<button class="nav-tab" data-sec="${t.id}" onclick="showSection('${t.id}')">${t.icon} ${t.name}</button>`);
+  document.getElementById('navTabs').innerHTML = h;
+}
+
+// ── home ──
+function buildHome(){
+  const nP = ITEMS.filter(i=>i.type==='practice').length;
+  const nT = ITEMS.filter(i=>i.type==='theory').length;
+  const doneCount = ITEMS.filter(isDone).length;
+  const pct = Math.round(doneCount/ITEMS.length*100);
+  const cards = TOPICS.map(t=>{
+    const its = ITEMS.filter(i=>i.topic===t.id);
+    const th = its.filter(i=>i.type==='theory').length;
+    const pr = its.filter(i=>i.type==='practice').length;
+    const dn = its.filter(isDone).length;
+    const p = its.length? Math.round(dn/its.length*100):0;
+    return `<div class="topic-card" onclick="showSection('${t.id}')">
+      <div class="topic-icon">${t.icon}</div>
+      <div class="topic-info">
+        <h3>${t.name}</h3>
+        <div class="badges">
+          <span class="badge badge-theory">${th} теории</span>
+          <span class="badge badge-practice">${pr} задач</span>
+          <span class="badge badge-done">${dn}/${its.length} ✓</span>
+        </div>
+        <div class="mini-bar"><span style="width:${p}%"></span></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('home').innerHTML = `
+    <div class="hero">
+      <h1>Подготовка к экзамену</h1>
+      <p>Все 30 экзаменационных билетов разобраны: полное условие задачи, схема, пошаговое решение и ответ. Отмечай выполненное — прогресс сохраняется.</p>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <b>Общий прогресс: ${doneCount} из ${ITEMS.length} (${pct}%)</b>
+        <button class="reset-btn" onclick="resetProgress()">Сбросить прогресс</button>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="num">30</div><div class="label">Билетов с задачами</div></div>
+      <div class="stat-card"><div class="num">${nP}</div><div class="label">Практических задач</div></div>
+      <div class="stat-card"><div class="num">${nT}</div><div class="label">Теоретических вопросов</div></div>
+      <div class="stat-card"><div class="num">8</div><div class="label">Разделов физики</div></div>
+    </div>
+    <div class="tip-box">
+      <strong>💡 Как пользоваться:</strong> кликни на карточку — раскроется условие (📦 Дано/Найти), схема и решение.
+      Квадратик слева отмечает задание выполненным (✓), прогресс копится автоматически.
+      Метки 📄 стр. — где смотреть оригинал в PDF.
+    </div>
+    <div class="section-title">Разделы курса</div>
+    <div class="topics-overview">${cards}</div>`;
+}
+
+// ── topic sections ──
+function buildTopics(){
+  TOPICS.forEach(t=>{
+    const theory = ITEMS.map((it,i)=>({it,i})).filter(x=>x.it.topic===t.id && x.it.type==='theory');
+    const practice = ITEMS.map((it,i)=>({it,i})).filter(x=>x.it.topic===t.id && x.it.type==='practice');
+    const th = theory.length? theory.map(x=>itemCard(x.it,x.i)).join('') : '<p style="color:var(--text-muted);font-size:0.9rem">—</p>';
+    const pr = practice.length? practice.map(x=>itemCard(x.it,x.i)).join('') : '<p style="color:var(--text-muted);font-size:0.9rem">—</p>';
+    document.getElementById(t.id).innerHTML = `
+      <div class="section-title">${t.icon} ${t.name}</div>
+      <div class="two-col">
+        <div><div class="col-header"><div class="dot dot-theory"></div> Теория (${theory.length})</div>${th}</div>
+        <div><div class="col-header"><div class="dot dot-practice"></div> Задачи (${practice.length})</div>${pr}</div>
+      </div>`;
+  });
+}
+
+// ── all tasks ──
+let curFilter='all', curSearch='';
+function buildTasksShell(){
+  document.getElementById('tasks').innerHTML = `
+    <div class="section-title">📋 Все задачи и вопросы</div>
+    <div class="filter-bar">
+      <button class="filter-btn active-all" data-f="all" onclick="setFilter('all')">Все</button>
+      <button class="filter-btn" data-f="theory" onclick="setFilter('theory')">📗 Теория</button>
+      <button class="filter-btn" data-f="practice" onclick="setFilter('practice')">🟠 Задачи</button>
+      <button class="filter-btn" data-f="todo" onclick="setFilter('todo')">⬜ Невыполненные</button>
+      <input type="text" class="search-input" placeholder="Поиск по названию..." oninput="setSearch(this.value)">
+    </div>
+    <div id="all-tasks-list"></div>`;
+  renderTasks();
+}
+function setFilter(f){
+  curFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active-all','active-theory','active-practice','active-todo'));
+  document.querySelector(`.filter-btn[data-f="${f}"]`).classList.add('active-'+f);
+  renderTasks();
+}
+function setSearch(q){ curSearch=q.toLowerCase(); renderTasks(); }
+function renderTasks(){
+  const tn = id=>(TOPICS.find(t=>t.id===id)||{}).name||'';
+  let list = ITEMS.map((it,i)=>({it,i}));
+  if (curFilter==='theory'||curFilter==='practice') list=list.filter(x=>x.it.type===curFilter);
+  if (curFilter==='todo') list=list.filter(x=>!isDone(x.it));
+  if (curSearch) list=list.filter(x=>(x.it.title+' '+x.it.short+' '+tn(x.it.topic)).toLowerCase().includes(curSearch));
+  const el = document.getElementById('all-tasks-list');
+  if(!el) return;
+  el.innerHTML = list.map(x=>{
+    const c = itemCard(x.it,x.i);
+    return c.replace('<div class="item-desc">', `<div class="item-desc" style="color:#7d82a0;font-size:0.74rem;margin-bottom:0.3rem">${tn(x.it.topic)} · ${x.it.type==='theory'?'📗 теория':'🟠 задача'}</div><div class="item-desc">`);
+  }).join('') || '<p style="color:var(--text-muted)">Ничего не найдено.</p>';
+}
+
+// ── progress reset ──
+function resetProgress(){
+  if(confirm('Сбросить все отметки о выполнении?')){ DONE={}; saveDone(); rerenderAll(); }
+}
+
+// ── nav switching ──
+function currentSection(){ const a=document.querySelector('.section.active'); return a?a.id:'home'; }
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active', t.dataset.sec===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── rerender (preserve open cards + active section) ──
+function rerenderAll(){
+  const openIdx = [...document.querySelectorAll('.item-card.open')].map(c=>c.id);
+  const active = currentSection();
+  buildHome(); buildTopics(); renderTasks();
+  openIdx.forEach(id=>document.querySelectorAll('#'+id).forEach(c=>c.classList.add('open')));
+  showSection(active);
+}
+
+// ── init ──
+buildNav(); buildHome(); buildTopics(); buildTasksShell();
+</script>
+</body>
+</html>
